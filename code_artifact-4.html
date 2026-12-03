@@ -1,0 +1,2678 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>國語課：遠方來的黑皮</title>
+  <script>
+    window.handlePhotoError = window.handlePhotoError || function(imgEl, id) {
+      if (window._realHandlePhotoError) {
+        window._realHandlePhotoError(imgEl, id);
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --sky-top: #38BDF8;
+      --sky-mid: #BAE6FD;
+      --grass-light: #86EFAC;
+      --grass-main: #4ADE80;
+      --grass-dark: #16A34A;
+      --wood-board: #F59E0B;
+      --wood-dark: #B45309;
+      --cream-card: #FFFDF9;
+      --border-brown: #8C6239;
+      --text-main: #1F2937;
+      --blue-accent: #0284C7;
+      --orange-accent: #EA580C;
+      --purple-accent: #7C3AED;
+      --shadow-3d: 0 5px 0 #8C6239;
+      --shadow-card: 0 8px 20px rgba(30, 58, 95, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: linear-gradient(180deg, #E0F2FE 0%, #F0FDF4 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       台灣標準右側垂直注音 (Ruby + vertical-rl)
+       ========================================================================== */
+    ruby.zy-ruby {
+      display: inline-flex;
+      flex-direction: row;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      line-height: 1;
+    }
+
+    ruby.zy-ruby rt {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 0.34em;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #374151;
+      margin-left: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      height: 2.8em;
+      position: relative;
+    }
+
+    .zy-tone-mark {
+      display: inline-block;
+      font-size: 1em;
+      font-weight: 900;
+      line-height: 1;
+      transform: translate(0.18em, -0.15em);
+    }
+
+    body.hide-zhuyin ruby.zy-ruby rt {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       頂部全域導覽列 (康軒遊戲步道木牌標題風格)
+       ========================================================================== */
+    .top-bar {
+      background: linear-gradient(90deg, #FDE047 0%, #FACC15 50%, #FDE047 100%);
+      border-bottom: 4px solid #CA8A04;
+      padding: 10px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: 0 4px 10px rgba(161, 98, 7, 0.18);
+    }
+
+    .top-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wood-sign-title {
+      background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+      border: 4px solid #78350F;
+      border-radius: 18px;
+      padding: 8px 20px;
+      color: #FFFBEB;
+      font-size: 1.55rem;
+      font-weight: 900;
+      text-shadow: 0 2px 0 #78350F;
+      box-shadow: 0 4px 0 #78350F;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 3px solid #78350F;
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #78350F;
+      min-height: 44px;
+      transition: transform 0.1s;
+    }
+
+    .pill-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 0 0 #78350F;
+    }
+
+    .pill-btn.on {
+      background: #FEF3C7;
+      border-color: #B45309;
+    }
+
+    .pill-btn.off {
+      background: #F3F4F6;
+      border-color: #9CA3AF;
+      color: #6B7280;
+      box-shadow: 0 3px 0 #9CA3AF;
+    }
+
+    .star-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #FFFBEB;
+      border: 3px solid #B45309;
+      box-shadow: 0 3px 0 #B45309;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #78350F;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .star-pill.pop {
+      animation: popScale 0.45s ease;
+    }
+
+    @keyframes popScale {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.24); }
+    }
+
+    /* ==========================================================================
+       四大區域主分頁列 (課程地圖 / 教學區 / 複習區 / 遊戲區)
+       ========================================================================== */
+    .zone-nav {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .zone-tab {
+      padding: 13px 10px;
+      border-radius: 20px;
+      border: 4px solid var(--border-brown);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: var(--shadow-3d);
+      min-height: 58px;
+      transition: transform 0.1s, background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .zone-tab:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border-brown);
+    }
+
+    .zone-tab.active.map-tab {
+      background: #F59E0B;
+      border-color: #78350F;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #78350F;
+    }
+
+    .zone-tab.active.teach-tab {
+      background: #0284C7;
+      border-color: #0C4A6E;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #0C4A6E;
+    }
+
+    .zone-tab.active.review-tab {
+      background: #16A34A;
+      border-color: #14532D;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #14532D;
+    }
+
+    .zone-tab.active.game-tab {
+      background: #EA580C;
+      border-color: #7C2D12;
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #7C2D12;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 16px auto 48px;
+      padding: 0 16px;
+    }
+
+    /* ==========================================================================
+       遊樂園主題地圖 (模仿康軒數位高手「遊戲步道」視覺)
+       ========================================================================== */
+    .park-map-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 28px;
+      border: 5px solid #0284C7;
+      overflow: hidden;
+      background: linear-gradient(180deg, #38BDF8 0%, #BAE6FD 42%, #86EFAC 42%, #4ADE80 100%);
+      box-shadow: var(--shadow-card);
+      min-height: 610px;
+    }
+
+    .park-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .park-stations-layer {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      padding: 68px 34px 72px;
+      min-height: 610px;
+      align-items: center;
+    }
+
+    .station-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #F59E0B;
+      border-radius: 22px;
+      padding: 14px 16px 16px;
+      box-shadow: 0 8px 0 rgba(180, 83, 9, 0.35), 0 10px 22px rgba(0, 0, 0, 0.16);
+      max-width: 400px;
+      width: 100%;
+      margin: 0 auto;
+      transition: transform 0.15s;
+    }
+
+    .station-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .station-header {
+      background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      font-weight: 900;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 3px solid #9A3412;
+      text-shadow: 0 2px 0 #9A3412;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .station-sub-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, #FEF9C3 0%, #FDE047 100%);
+      border: 3px solid #CA8A04;
+      border-radius: 14px;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #713F12;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #CA8A04;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.1s;
+    }
+
+    .station-sub-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #CA8A04;
+    }
+
+    /* ==========================================================================
+       通用卡片與按鈕
+       ========================================================================== */
+    .card-surface {
+      background: var(--cream-card);
+      border: 4px solid #E5D5B7;
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      border: 3px solid var(--border-brown);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border-brown);
+      min-height: 48px;
+      transition: transform 0.1s;
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--border-brown);
+    }
+
+    .btn.blue {
+      background: #E0F2FE;
+      border-color: #0284C7;
+      color: #0369A1;
+      box-shadow: 0 4px 0 #0284C7;
+    }
+
+    .btn.green {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #15803D;
+      box-shadow: 0 4px 0 #16A34A;
+    }
+
+    .btn.amber {
+      background: #FEF3C7;
+      border-color: #D97706;
+      color: #92400E;
+      box-shadow: 0 4px 0 #D97706;
+    }
+
+    .btn.solid {
+      background: #EA580C;
+      border-color: #7C2D12;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #7C2D12;
+    }
+
+    .btn.solid-blue {
+      background: #0284C7;
+      border-color: #0C4A6E;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #0C4A6E;
+    }
+
+    .btn.solid-green {
+      background: #16A34A;
+      border-color: #14532D;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #14532D;
+    }
+
+    /* ==========================================================================
+       教學區：生字選單 ＋ 詞語圖卡 ＋ 點擊跳出放大寫字視窗
+       ========================================================================== */
+    .char-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .char-chip {
+      background: #FFFFFF;
+      border: 4px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #94A3B8;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .char-chip:active {
+      transform: translateY(3px);
+    }
+
+    .char-chip.active {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      box-shadow: 0 4px 0 #B45309;
+      transform: translateY(-2px);
+    }
+
+    .char-chip-word {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    .char-banner {
+      background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+      border: 4px solid #3B82F6;
+      border-radius: 22px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tianzige-lg {
+      width: 96px;
+      height: 96px;
+      background: #FFFFFF;
+      border: 4px solid #1D4ED8;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #1E3A8A;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .tianzige-lg::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 2px dashed rgba(29, 78, 216, 0.25);
+    }
+
+    .tianzige-lg::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      border-left: 2px dashed rgba(29, 78, 216, 0.25);
+    }
+
+    .vocab-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .vocab-card {
+      background: #FFFFFF;
+      border: 4px solid #93C5FD;
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #3B82F6;
+      transition: transform 0.12s;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-3px);
+      background: #F8FAFC;
+    }
+
+    .vocab-card-art {
+      width: 100%;
+      height: 160px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #E2E8F0;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .real-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .vocab-card-word {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    .hl-char {
+      color: #DC2626;
+    }
+
+    /* 詞語放大聚焦卡 */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .focus-art-box {
+      border-radius: 24px;
+      border: 4px solid #60A5FA;
+      height: 310px;
+      overflow: hidden;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .focus-sentence-card {
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 1.7rem;
+      font-weight: 800;
+      line-height: 1.5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       中央彈跳式「練習寫寫看」視窗 (左右橫向分佈、2倍大字田字格)
+       ========================================================================== */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .write-modal-box {
+      background: #FFFDF9;
+      border: 5px solid #EA580C;
+      border-radius: 28px;
+      padding: 22px 26px;
+      width: auto;
+      max-width: 96vw;
+      max-height: 94vh;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .vocab-write-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .vocab-write-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .vocab-write-pad {
+      width: 310px;
+      height: 310px;
+      background: #FFFFFF;
+      border: 5px solid #EA580C;
+      border-radius: 24px;
+      overflow: hidden;
+      touch-action: none;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .vocab-write-pad canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* ==========================================================================
+       複習區：第十一課 YouTube 影片 ＋ 相關知識百科
+       ========================================================================== */
+    .review-subtabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .video-stage {
+      background: linear-gradient(180deg, #0EA5E9 0%, #38BDF8 55%, #86EFAC 55%, #22C55E 100%);
+      border: 5px solid #0369A1;
+      border-radius: 24px;
+      padding: 20px;
+      color: #0F172A;
+    }
+
+    .yt-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 4px solid #0F172A;
+      background: #0F172A;
+    }
+
+    .yt-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .story-screen {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 20px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 18px;
+      align-items: center;
+      border: 4px solid #F59E0B;
+    }
+
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .knowledge-card {
+      background: #FFFFFF;
+      border: 4px solid #16A34A;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 5px 0 #15803D;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       遊戲區：自訂練習詞語設定器 ＋ 4 款互動遊戲
+       ========================================================================== */
+    .picker-panel {
+      background: #FFFBEB;
+      border: 4px solid #F59E0B;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .picker-group {
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .picker-words-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .picker-word-btn {
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 3px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .picker-word-btn.checked {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      color: #14532D;
+    }
+
+    .games-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .game-menu-btn {
+      background: #FFFFFF;
+      border: 4px solid var(--border-brown);
+      border-radius: 24px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow-3d);
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .game-menu-btn:hover {
+      background: #FEF3C7;
+      transform: translateY(-3px);
+    }
+
+    /* Game 1: 聽音選詞 */
+    .g1-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .g1-card {
+      background: #FFFFFF;
+      border: 4px solid #93C5FD;
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #3B82F6;
+      transition: transform 0.12s;
+    }
+
+    .g1-card.ok {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      box-shadow: 0 5px 0 #16A34A;
+    }
+
+    .g1-card.no {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* Game 2: 太鼓達人 */
+    .vtaiko-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 390px;
+      background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+      border: 5px solid #0F172A;
+      border-radius: 24px;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .vtaiko-hit-zone {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      border: 6px dashed #FACC15;
+      background: rgba(250, 204, 21, 0.18);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .vtaiko-note {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 5px solid #3B82F6;
+      overflow: hidden;
+      cursor: pointer;
+      z-index: 4;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .drum-pad-btn {
+      width: 200px;
+      height: 98px;
+      border-radius: 49px;
+      background: radial-gradient(circle at 35% 30%, #EF4444, #B91C1C);
+      border: 6px solid #FACC15;
+      box-shadow: 0 7px 0 #7F1D1D;
+      font-size: 2.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Game 3: 圖片拼拼樂 */
+    .puzzle-area {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .puzzle-board {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      background: #F3EAD8;
+      border: 5px solid var(--border-brown);
+      border-radius: 20px;
+      display: grid;
+      gap: 4px;
+      padding: 6px;
+    }
+
+    .puzzle-board.g2x2 {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+    }
+
+    .puzzle-board.g3x2 {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      aspect-ratio: 3 / 2;
+      max-width: 390px;
+    }
+
+    .p-slot {
+      background: #FFFDF9;
+      border: 3px dashed #B48A5A;
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .p-slot.done {
+      border: 2px solid #16A34A;
+    }
+
+    .num-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #FEF3C7;
+      border: 2px solid #D97706;
+      color: #92400E;
+      font-weight: 900;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .puzzle-tray {
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      background: #FFFDF9;
+      border: 3px solid #E5D5B7;
+      border-radius: 20px;
+    }
+
+    .puzzle-tray.t2x2 { grid-template-columns: repeat(2, 1fr); }
+    .puzzle-tray.t3x2 { grid-template-columns: repeat(3, 1fr); }
+
+    .p-piece {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      cursor: grab;
+      position: relative;
+      background-repeat: no-repeat;
+      background-color: #FFFFFF;
+    }
+
+    .p-piece.picked {
+      border-color: #D97706;
+      box-shadow: 0 0 0 4px #D97706;
+    }
+
+    .p-piece.placed {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+
+    /* Game 4: 飛機噴射雲 (Wordwall 飛機遊戲風格) */
+    .plane-sky-stage {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      background: linear-gradient(180deg, #3B82F6 0%, #60A5FA 58%, #93C5FD 100%);
+      border: 5px solid #1D4ED8;
+      border-radius: 24px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .plane-hud {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .plane-actor {
+      position: absolute;
+      left: 44px;
+      width: 112px;
+      height: 64px;
+      z-index: 12;
+      transition: top 0.08s linear;
+      pointer-events: none;
+    }
+
+    .sky-cloud {
+      position: absolute;
+      width: 185px;
+      height: 112px;
+      background: #FFFFFF;
+      border-radius: 999px;
+      border: 4px solid #E0F2FE;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      padding: 8px;
+    }
+
+    .sky-cloud::before {
+      content: "";
+      position: absolute;
+      top: -22px;
+      left: 34px;
+      width: 68px;
+      height: 52px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .sky-cloud::after {
+      content: "";
+      position: absolute;
+      top: -16px;
+      right: 32px;
+      width: 56px;
+      height: 44px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .sky-cloud-art {
+      width: 90px;
+      height: 90px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #93C5FD;
+      background: #F8FAFC;
+      flex-shrink: 0;
+    }
+
+    .sky-cloud.hit-ok {
+      background: #DCFCE7;
+      border-color: #16A34A;
+      transform: scale(1.1);
+    }
+
+    .sky-cloud.hit-no {
+      background: #64748B;
+      border-color: #334155;
+      animation: shake 0.35s ease;
+    }
+
+    @media (max-width: 820px) {
+      .zone-nav { grid-template-columns: repeat(2, 1fr); }
+      .park-stations-layer { grid-template-columns: 1fr; padding: 60px 16px 76px; }
+      .char-selector-grid { grid-template-columns: repeat(5, 1fr); }
+      .focus-grid, .story-screen, .puzzle-area { grid-template-columns: 1fr; }
+      .vocab-write-pad { width: 230px; height: 230px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部木牌導覽列 -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="wood-sign-title">
+        🦆 國語課：遠方來的黑皮
+      </div>
+      <div class="top-controls">
+        <button type="button" class="pill-btn on" id="btn-zhuyin" onclick="toggleZhuyin()">注音：開</button>
+        <button type="button" class="pill-btn on" id="btn-sound" onclick="toggleSound()">聲音：開</button>
+        <div class="star-pill" id="star-badge">⭐ <span id="star-num">0</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 四大區域主分頁列 -->
+  <nav class="zone-nav">
+    <button type="button" class="zone-tab map-tab active" id="tab-map" onclick="switchZone('map')">🗺️ 課程地圖</button>
+    <button type="button" class="zone-tab teach-tab" id="tab-teach" onclick="switchZone('teach')">📚 教學區</button>
+    <button type="button" class="zone-tab review-tab" id="tab-review" onclick="switchZone('review')">📝 複習區</button>
+    <button type="button" class="zone-tab game-tab" id="tab-game" onclick="switchZone('game')">🎮 遊戲區</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- ==================== 1. 課程地圖 (遊樂園遊戲步道) ==================== -->
+    <section id="zone-map">
+      <div class="park-map-wrapper">
+        <svg class="park-bg-svg" viewBox="0 0 1200 620" preserveAspectRatio="none">
+          <!-- 雲朵與遠山 -->
+          <g fill="#FFFFFF" opacity="0.9">
+            <ellipse cx="180" cy="70" rx="68" ry="24"/><ellipse cx="220" cy="60" rx="45" ry="22"/>
+            <ellipse cx="620" cy="58" rx="75" ry="24"/><ellipse cx="665" cy="48" rx="48" ry="22"/>
+            <ellipse cx="1010" cy="75" rx="70" ry="24"/><ellipse cx="970" cy="64" rx="44" ry="20"/>
+          </g>
+          <polygon points="0,260 140,120 290,260" fill="#7DD3FC"/>
+          <polygon points="880,260 1050,115 1200,260" fill="#7DD3FC"/>
+
+          <!-- 遊樂園城堡剪影 -->
+          <rect x="520" y="135" width="160" height="115" rx="10" fill="#93C5FD"/>
+          <polygon points="515,135 550,75 585,135" fill="#EC4899"/>
+          <polygon points="570,135 600,60 630,135" fill="#8B5CF6"/>
+          <polygon points="615,135 650,75 685,135" fill="#F59E0B"/>
+
+          <!-- 蜿蜒遊樂園步道 -->
+          <path d="M 110,565 C 260,565 300,450 470,450 C 660,450 680,285 870,285 C 1010,285 1040,150 1120,125"
+                fill="none" stroke="#FDE68A" stroke-width="58" stroke-linecap="round"/>
+          <path d="M 110,565 C 260,565 300,450 470,450 C 660,450 680,285 870,285 C 1010,285 1040,150 1120,125"
+                fill="none" stroke="#F59E0B" stroke-width="6" stroke-dasharray="16 14" stroke-linecap="round"/>
+
+          <!-- 起點綠旗 (直接插在步道起點，無文字框) -->
+          <g transform="translate(110, 565)">
+            <ellipse cx="0" cy="0" rx="18" ry="8" fill="#15803D" opacity="0.45"/>
+            <rect x="-4" y="-82" width="8" height="82" rx="4" fill="#78350F"/>
+            <polygon points="4,-80 68,-60 4,-40" fill="#16A34A" stroke="#14532D" stroke-width="3"/>
+            <circle cx="-4" cy="-84" r="6" fill="#FACC15"/>
+          </g>
+
+          <!-- 終點金旗 (直接插在步道終點，無文字框) -->
+          <g transform="translate(1120, 125)">
+            <ellipse cx="0" cy="0" rx="18" ry="8" fill="#15803D" opacity="0.45"/>
+            <rect x="-4" y="-84" width="8" height="84" rx="4" fill="#78350F"/>
+            <polygon points="4,-82 70,-62 4,-42" fill="#F59E0B" stroke="#78350F" stroke-width="3"/>
+            <polygon points="28,-69 31,-63 38,-63 32,-59 34,-53 28,-57 22,-53 24,-59 18,-63 25,-63" fill="#FFFBEB"/>
+            <circle cx="-4" cy="-86" r="6" fill="#EF4444"/>
+          </g>
+        </svg>
+
+        <!-- 四大層次站點看板 -->
+        <div class="park-stations-layer">
+          <!-- 第 1 站：生字 -->
+          <div class="station-card">
+            <div class="station-header">
+              <span>1. 生字學習</span>
+              <span>📚 教學區</span>
+            </div>
+            <button type="button" class="station-sub-btn" onclick="goTeachChar()">
+              <span>✍️ 認識 9 個生字（衣・面・皮・海・魚・光・飛・口・山）</span>
+              <span>➔</span>
+            </button>
+          </div>
+
+          <!-- 第 2 站：詞語 -->
+          <div class="station-card">
+            <div class="station-header">
+              <span>2. 詞語練習</span>
+              <span>📚 教學區</span>
+            </div>
+            <button type="button" class="station-sub-btn" onclick="goTeachVocab()">
+              <span>🖼️ 34 個生活詞語＋練習寫寫看</span>
+              <span>➔</span>
+            </button>
+          </div>
+
+          <!-- 第 3 站：相關影片、相關知識 -->
+          <div class="station-card">
+            <div class="station-header" style="background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%); border-color: #14532D;">
+              <span>3. 相關影片、相關知識</span>
+              <span>📝 複習區</span>
+            </div>
+            <button type="button" class="station-sub-btn" onclick="goReviewTab('video')">
+              <span>📺 第十一課 YouTube 影片與故事劇場</span>
+              <span>➔</span>
+            </button>
+            <button type="button" class="station-sub-btn" onclick="goReviewTab('knowledge')">
+              <span>🦆 黑面琵鷺與生活小知識</span>
+              <span>➔</span>
+            </button>
+          </div>
+
+          <!-- 第 4 站：複習遊戲 -->
+          <div class="station-card">
+            <div class="station-header" style="background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%); border-color: #0C4A6E;">
+              <span>4. 複習遊戲</span>
+              <span>🎮 遊戲區</span>
+            </div>
+            <button type="button" class="station-sub-btn" onclick="goGameDirect(1)">
+              <span>🔊 聽音選詞</span>
+              <span>➔</span>
+            </button>
+            <button type="button" class="station-sub-btn" onclick="goGameDirect(2)">
+              <span>🥁 太鼓達人</span>
+              <span>➔</span>
+            </button>
+            <button type="button" class="station-sub-btn" onclick="goGameDirect(3)">
+              <span>🧩 圖片拼拼樂</span>
+              <span>➔</span>
+            </button>
+            <button type="button" class="station-sub-btn" onclick="goGameDirect(4)">
+              <span>✈️ 飛機噴射雲</span>
+              <span>➔</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 教學區 (生字 ➔ 詞語 ➔ 跳出寫字視窗) ==================== -->
+    <section id="zone-teach" style="display: none;">
+      <div class="card-surface">
+        <!-- 9 個生字選單 -->
+        <div class="char-selector-grid" id="char-selector-grid"></div>
+
+        <!-- 當前生字橫幅 -->
+        <div class="char-banner" id="char-banner"></div>
+
+        <!-- 詞語列表視圖 -->
+        <div id="teach-list-view">
+          <div class="vocab-cards-grid" id="teach-vocab-grid"></div>
+        </div>
+
+        <!-- 單一詞語放大聚焦視圖 -->
+        <div id="teach-focus-view" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn" onclick="closeTeachFocus()">⬅ 返回詞語列表</button>
+            <div style="display: flex; gap: 10px;">
+              <button type="button" class="btn" onclick="stepTeachFocus(-1)">◀ 上一個</button>
+              <button type="button" class="btn" onclick="stepTeachFocus(1)">下一個 ▶</button>
+            </div>
+          </div>
+
+          <div class="focus-grid">
+            <div class="focus-art-box" id="focus-art-box" onclick="speakFocusWord(0.9)"></div>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+                <div style="font-size: 3.4rem; font-weight: 900;" id="focus-word-title"></div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <button type="button" class="btn blue" onclick="speakFocusWord(0.9)">🔊 正常</button>
+                  <button type="button" class="btn green" onclick="speakFocusWord(0.6)">🐢 慢速</button>
+                  <button type="button" class="btn solid" onclick="openWriteModal()">✍️ 練習寫寫看</button>
+                </div>
+              </div>
+
+              <div class="focus-sentence-card">
+                <div id="focus-sentence-text"></div>
+                <button type="button" class="btn amber" onclick="speakFocusSentence()">🔊 念句子</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 複習區 (相關影片、相關知識) ==================== -->
+    <section id="zone-review" style="display: none;">
+      <div class="card-surface">
+        <div class="review-subtabs">
+          <button type="button" class="btn solid-blue" id="btn-rev-video" onclick="switchReviewSub('video')">📺 相關影片（第十一課）</button>
+          <button type="button" class="btn" id="btn-rev-knowledge" onclick="switchReviewSub('knowledge')">🦆 相關知識小百科</button>
+        </div>
+
+        <!-- 子頁 1：相關影片 -->
+        <div id="review-video-panel">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+            <button type="button" class="btn solid" id="vid-src-yt1" onclick="setVideoSource('yt1')">🎬 第十一課《遠方來的黑皮》動畫</button>
+            <button type="button" class="btn" id="vid-src-yt2" onclick="setVideoSource('yt2')">🦆 黑面琵鷺生態紀錄影片</button>
+            <button type="button" class="btn" id="vid-src-story" onclick="setVideoSource('story')">📖 課文有聲故事劇場</button>
+            <a class="btn amber" href="https://www.youtube.com/results?search_query=%E5%9C%8B%E5%B0%8F%E5%9C%8B%E8%AA%9E+%E9%81%A0%E6%96%B9%E4%BE%86%E7%9A%84%E9%BB%91%E7%9A%AE" target="_blank" rel="noopener">↗ 前往 YouTube 觀看</a>
+          </div>
+
+          <div class="video-stage" id="video-stage-content"></div>
+        </div>
+
+        <!-- 子頁 2：相關知識 -->
+        <div id="review-knowledge-panel" style="display: none;">
+          <div class="knowledge-grid" id="knowledge-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 遊戲區 (自訂字詞 ＋ 4 款互動遊戲) ==================== -->
+    <section id="zone-game" style="display: none;">
+      <div class="card-surface">
+        <!-- 頂部控制列：自訂練習詞語按鈕 -->
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;">
+          <div style="font-size: 1.55rem; font-weight: 900;" id="game-zone-heading">🎮 複習遊戲樂園</div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn amber" onclick="toggleWordPicker()">⚙️ 自訂練習詞語（已選 <span id="selected-count-badge">34</span> 個）</button>
+            <button type="button" class="btn" id="btn-back-gamemenu" style="display: none;" onclick="backToGameLobby()">⬅ 返回遊戲選單</button>
+          </div>
+        </div>
+
+        <!-- 自訂練習詞語設定面板 -->
+        <div class="picker-panel" id="word-picker-panel" style="display: none;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+            <div style="font-size: 1.25rem; font-weight: 900; color: #92400E;">勾選這次遊戲要練習的生字與詞語：</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn" style="min-height: 40px; padding: 6px 12px;" onclick="selectAllPracticeWords(true)">全選 (34)</button>
+              <button type="button" class="btn" style="min-height: 40px; padding: 6px 12px;" onclick="selectAllPracticeWords(false)">全不選</button>
+              <button type="button" class="btn solid" style="min-height: 40px; padding: 6px 16px;" onclick="applyPracticeWords()">✔ 套用並開始</button>
+            </div>
+          </div>
+          <div id="picker-groups-container"></div>
+        </div>
+
+        <!-- 遊戲大廳選單 -->
+        <div id="game-lobby-view">
+          <div class="games-menu-grid">
+            <button type="button" class="game-menu-btn" onclick="launchGame(1)">
+              <span style="font-size: 3.3rem;">🔊</span>
+              <span style="font-size: 1.55rem; font-weight: 900;">聽音選詞</span>
+            </button>
+            <button type="button" class="game-menu-btn" onclick="launchGame(2)">
+              <span style="font-size: 3.3rem;">🥁</span>
+              <span style="font-size: 1.55rem; font-weight: 900;">太鼓達人</span>
+            </button>
+            <button type="button" class="game-menu-btn" onclick="launchGame(3)">
+              <span style="font-size: 3.3rem;">🧩</span>
+              <span style="font-size: 1.55rem; font-weight: 900;">圖片拼拼樂</span>
+            </button>
+            <button type="button" class="game-menu-btn" onclick="launchGame(4)">
+              <span style="font-size: 3.3rem;">✈️</span>
+              <span style="font-size: 1.55rem; font-weight: 900;">飛機噴射雲</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 遊戲舞台區 -->
+        <div id="game-play-view" style="display: none;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 3px dashed #E5D5B7;">
+            <div style="font-size: 1.5rem; font-weight: 900;" id="active-game-title"></div>
+            <div id="active-game-controls"></div>
+          </div>
+          <div id="active-game-body"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 中央彈出式「練習寫寫看」視窗 (左右分佈、2倍大字) -->
+  <div class="modal-mask" id="write-modal" onclick="closeWriteModal(event)">
+    <div class="write-modal-box" onclick="event.stopPropagation()">
+      <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+        <div style="font-size: 2rem; font-weight: 900;" id="write-modal-title"></div>
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="btn" onclick="clearAllWriteCanvases()">🧹 全部清除</button>
+          <button type="button" class="btn solid" onclick="finishWriteModal()">⭐ 我寫好了！</button>
+          <button type="button" class="btn" onclick="closeWriteModal()">✖ 關閉</button>
+        </div>
+      </div>
+      <div class="vocab-write-row" id="vocab-write-row"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. 台灣標準右側垂直注音對照表
+       ========================================================================== */
+    const ZHUYIN_MAP = {
+      '衣': { base: 'ㄧ', tone: '' },
+      '雨': { base: 'ㄩ', tone: 'ˇ' },
+      '洗': { base: 'ㄒㄧ', tone: 'ˇ' },
+      '機': { base: 'ㄐㄧ', tone: '' },
+      '架': { base: 'ㄐㄧㄚ', tone: 'ˋ' },
+      '櫥': { base: 'ㄔㄨ', tone: 'ˊ' },
+      '服': { base: 'ㄈㄨ', tone: 'ˊ' },
+      '毛': { base: 'ㄇㄠ', tone: 'ˊ' },
+      '面': { base: 'ㄇㄧㄢ', tone: 'ˋ' },
+      '具': { base: 'ㄐㄩ', tone: 'ˋ' },
+      '紙': { base: 'ㄓ', tone: 'ˇ' },
+      '桌': { base: 'ㄓㄨㄛ', tone: '' },
+      '皮': { base: 'ㄆㄧ', tone: 'ˊ' },
+      '橡': { base: 'ㄒㄧㄤ', tone: 'ˋ' },
+      '擦': { base: 'ㄘㄚ', tone: '' },
+      '鞋': { base: 'ㄒㄧㄝ', tone: 'ˊ' },
+      '夾': { base: 'ㄐㄧㄚ', tone: 'ˊ' },
+      '海': { base: 'ㄏㄞ', tone: 'ˇ' },
+      '灘': { base: 'ㄊㄢ', tone: '' },
+      '苔': { base: 'ㄊㄞ', tone: 'ˊ' },
+      '豚': { base: 'ㄊㄨㄣ', tone: 'ˊ' },
+      '鮮': { base: 'ㄒㄧㄢ', tone: '' },
+      '報': { base: 'ㄅㄠ', tone: 'ˋ' },
+      '魚': { base: 'ㄩ', tone: 'ˊ' },
+      '缸': { base: 'ㄍㄤ', tone: '' },
+      '刺': { base: 'ㄘ', tone: 'ˋ' },
+      '光': { base: 'ㄍㄨㄤ', tone: '' },
+      '陽': { base: 'ㄧㄤ', tone: 'ˊ' },
+      '月': { base: 'ㄩㄝ', tone: 'ˋ' },
+      '飛': { base: 'ㄈㄟ', tone: '' },
+      '盤': { base: 'ㄆㄢ', tone: 'ˊ' },
+      '鼠': { base: 'ㄕㄨ', tone: 'ˇ' },
+      '口': { base: 'ㄎㄡ', tone: 'ˇ' },
+      '罩': { base: 'ㄓㄠ', tone: 'ˋ' },
+      '袋': { base: 'ㄉㄞ', tone: 'ˋ' },
+      '哨': { base: 'ㄕㄠ', tone: 'ˋ' },
+      '山': { base: 'ㄕㄢ', tone: '' },
+      '高': { base: 'ㄍㄠ', tone: '' },
+      '羊': { base: 'ㄧㄤ', tone: 'ˊ' },
+      '火': { base: 'ㄏㄨㄛ', tone: 'ˇ' },
+      '爬': { base: 'ㄆㄚ', tone: 'ˊ' },
+      '路': { base: 'ㄌㄨ', tone: 'ˋ' },
+      '洞': { base: 'ㄉㄨㄥ', tone: 'ˋ' }
+    };
+
+    function zyWord(word, highlightChar = '') {
+      return Array.from(word).map(ch => {
+        const info = ZHUYIN_MAP[ch];
+        const chHtml = (ch === highlightChar) ? `<span class="hl-char">${ch}</span>` : ch;
+        if (!info) return chHtml;
+        const toneHtml = info.tone ? `<span class="zy-tone-mark">${info.tone}</span>` : '';
+        return `<ruby class="zy-ruby">${chHtml}<rt>${info.base}${toneHtml}</rt></ruby>`;
+      }).join('');
+    }
+
+    function zySentence(sentence, targetWord, highlightChar = '') {
+      const idx = sentence.indexOf(targetWord);
+      if (idx === -1) return sentence;
+      return `${sentence.slice(0, idx)}${zyWord(targetWord, highlightChar)}${sentence.slice(idx + targetWord.length)}`;
+    }
+
+    /* ==========================================================================
+       2. 9 個生字與 34 個延伸詞語資料庫 (真實照片 + 無縫離線圖示備援)
+       ========================================================================== */
+    const CHAR_LIST = ['衣', '面', '皮', '海', '魚', '光', '飛', '口', '山'];
+
+    const VOCAB_DATA = [
+      // 衣
+      { id: 'v1', char: '衣', word: '雨衣', kw: 'raincoat', img: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=640&q=85', emoji: '🧥', sentence: '下雨天出門要穿上黃色雨衣。' },
+      { id: 'v2', char: '衣', word: '洗衣機', kw: 'washing-machine', img: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=640&q=85', emoji: '🧺', sentence: '媽媽把髒衣服放進洗衣機清洗。' },
+      { id: 'v3', char: '衣', word: '衣架', kw: 'clothes-hanger', img: 'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=640&q=85', emoji: '🪝', sentence: '我用衣架把外套整齊掛起來。' },
+      { id: 'v4', char: '衣', word: '衣櫥', kw: 'wardrobe-closet', img: 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=640&q=85', emoji: '🚪', sentence: '洗乾淨的衣服要收進衣櫥裡。' },
+      { id: 'v5', char: '衣', word: '衣服', kw: 'folded-clothes', img: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=640&q=85', emoji: '👕', sentence: '今天天氣變冷了，要多穿一件衣服。' },
+      { id: 'v6', char: '衣', word: '毛衣', kw: 'knit-sweater', img: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=640&q=85', emoji: '🧶', sentence: '冬天穿暖和的毛衣就不怕冷了。' },
+      // 面
+      { id: 'v7', char: '面', word: '面具', kw: 'carnival-mask', img: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=640&q=85', emoji: '🎭', sentence: '弟弟戴上可愛的動物面具跳舞。' },
+      { id: 'v8', char: '面', word: '面紙', kw: 'tissue-box', img: 'https://images.unsplash.com/photo-1584556812952-905ffd0c611a?auto=format&fit=crop&w=640&q=85', emoji: '🧻', sentence: '流鼻水的時候要用面紙擦乾淨。' },
+      { id: 'v9', char: '面', word: '桌面', kw: 'wooden-desk', img: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=640&q=85', emoji: '🪑', sentence: '下課前要把桌面收拾乾淨。' },
+      // 皮
+      { id: 'v10', char: '皮', word: '橡皮擦', kw: 'eraser', img: 'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=640&q=85', emoji: '🧽', sentence: '寫錯字時可以用橡皮擦輕輕擦掉。' },
+      { id: 'v11', char: '皮', word: '皮鞋', kw: 'leather-shoes', img: 'https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=640&q=85', emoji: '👞', sentence: '爸爸上班時穿著亮晶晶的皮鞋。' },
+      { id: 'v12', char: '皮', word: '皮夾', kw: 'leather-wallet', img: 'https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=640&q=85', emoji: '👛', sentence: '媽媽把悠遊卡放進皮夾裡。' },
+      // 海
+      { id: 'v13', char: '海', word: '海灘', kw: 'sandy-beach', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=85', emoji: '🏖️', sentence: '我們在金黃色的海灘上堆沙堡。' },
+      { id: 'v14', char: '海', word: '海苔', kw: 'nori-seaweed', img: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=640&q=85', emoji: '🍙', sentence: '香香脆脆的海苔包飯糰真好吃。' },
+      { id: 'v15', char: '海', word: '海豚', kw: 'dolphin', img: 'https://images.unsplash.com/photo-1607153333859-c59024dea607?auto=format&fit=crop&w=640&q=85', emoji: '🐬', sentence: '聰明的海豚在藍色大海裡跳躍。' },
+      { id: 'v16', char: '海', word: '海鮮', kw: 'seafood-platter', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=640&q=85', emoji: '🦐', sentence: '漁港有許多新鮮美味的海鮮。' },
+      { id: 'v17', char: '海', word: '海報', kw: 'colorful-poster', img: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=640&q=85', emoji: '🖼️', sentence: '教室牆壁貼著運動會的宣傳海報。' },
+      // 魚
+      { id: 'v18', char: '魚', word: '魚', kw: 'tropical-fish', img: 'https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=640&q=85', emoji: '🐟', sentence: '黑面琵鷺最喜歡在水裡找小魚吃。' },
+      { id: 'v19', char: '魚', word: '魚缸', kw: 'fish-tank-aquarium', img: 'https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=640&q=85', emoji: '🐠', sentence: '客廳的魚缸裡養了五條小金魚。' },
+      { id: 'v20', char: '魚', word: '魚刺', kw: 'fish-bone', img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=640&q=85', emoji: '🦴', sentence: '吃魚的時候要小心挑出細小的魚刺。' },
+      // 光
+      { id: 'v21', char: '光', word: '陽光', kw: 'morning-sunlight', img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=640&q=85', emoji: '☀️', sentence: '溫暖的陽光灑在綠油油的草地上。' },
+      { id: 'v22', char: '光', word: '月光', kw: 'full-moon-night', img: 'https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=640&q=85', emoji: '🌙', sentence: '夜晚的月光照亮了安靜的池塘。' },
+      // 飛
+      { id: 'v23', char: '飛', word: '飛機', kw: 'airplane-sky', img: 'https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=640&q=85', emoji: '✈️', sentence: '一架白色飛機飛過藍藍的天空。' },
+      { id: 'v24', char: '飛', word: '飛盤', kw: 'frisbee-disc', img: 'https://images.unsplash.com/photo-1591117207239-788bf8de6c3b?auto=format&fit=crop&w=640&q=85', emoji: '🥏', sentence: '小狗在公園裡開心地追著飛盤跑。' },
+      { id: 'v25', char: '飛', word: '飛鼠', kw: 'flying-squirrel', img: 'https://images.unsplash.com/photo-1507666405895-422eee7d517f?auto=format&fit=crop&w=640&q=85', emoji: '🐿️', sentence: '飛鼠張開薄膜在森林樹梢間滑翔。' },
+      // 口
+      { id: 'v26', char: '口', word: '口罩', kw: 'face-mask', img: 'https://images.unsplash.com/photo-1584634731339-252c581abfc5?auto=format&fit=crop&w=640&q=85', emoji: '😷', sentence: '感冒生病的時候要記得戴上口罩。' },
+      { id: 'v27', char: '口', word: '口袋', kw: 'jeans-pocket', img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=640&q=85', emoji: '👖', sentence: '我把手帕折好放進褲子口袋裡。' },
+      { id: 'v28', char: '口', word: '口哨', kw: 'sports-whistle', img: 'https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=640&q=85', emoji: '📯', sentence: '體育老師吹響口哨請大家集合。' },
+      // 山
+      { id: 'v29', char: '山', word: '高山', kw: 'high-mountain', img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=640&q=85', emoji: '🏔️', sentence: '黑面琵鷺飛過一座又一座的高山。' },
+      { id: 'v30', char: '山', word: '山羊', kw: 'mountain-goat', img: 'https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=640&q=85', emoji: '🐐', sentence: '兩隻白色山羊在山坡上吃青草。' },
+      { id: 'v31', char: '山', word: '火山', kw: 'volcano', img: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=640&q=85', emoji: '🌋', sentence: '我們在自然課本裡認識了火山。' },
+      { id: 'v32', char: '山', word: '爬山', kw: 'hiking-mountain', img: 'https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=640&q=85', emoji: '🥾', sentence: '假日全家一起去郊外爬山運動。' },
+      { id: 'v33', char: '山', word: '山路', kw: 'mountain-road', img: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=640&q=85', emoji: '🛣️', sentence: '車子沿著彎彎曲曲的山路往上開。' },
+      { id: 'v34', char: '山', word: '山洞', kw: 'rock-cave', img: 'https://images.unsplash.com/photo-1504699439244-a7e34870c35d?auto=format&fit=crop&w=640&q=85', emoji: '🕳️', sentence: '火車嗚嗚叫著穿過長長的山洞。' }
+    ];
+
+    const photoUrlMap = {};
+
+    function getFallbackSvgUrl(item) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E0F2FE"/>
+            <stop offset="100%" stop-color="#FEF3C7"/>
+          </linearGradient>
+        </defs>
+        <rect width="300" height="300" fill="url(#g)"/>
+        <text x="150" y="175" font-size="135" text-anchor="middle">${item.emoji}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function getVocabPhotoUrl(item) {
+      return photoUrlMap[item.id] || item.img;
+    }
+
+    window._realHandlePhotoError = function(imgEl, id) {
+      const item = VOCAB_DATA.find(v => v.id === id);
+      if (!item) return;
+      const step = Number(imgEl.dataset.step || 0);
+      if (step === 0) {
+        imgEl.dataset.step = '1';
+        const backup = `https://loremflickr.com/500/500/${encodeURIComponent(item.kw)}?lock=${id.replace('v', '')}`;
+        photoUrlMap[id] = backup;
+        imgEl.src = backup;
+      } else {
+        const svgUrl = getFallbackSvgUrl(item);
+        photoUrlMap[id] = svgUrl;
+        imgEl.onerror = null;
+        imgEl.src = svgUrl;
+      }
+    };
+    window.handlePhotoError = window._realHandlePhotoError;
+
+    function renderVocabPhoto(item, extraStyle = '') {
+      const src = getVocabPhotoUrl(item);
+      return `<img src="${src}" alt="${item.word}" class="real-photo-img" style="${extraStyle}" loading="lazy" onerror="window.handlePhotoError(this, '${item.id}')" />`;
+    }
+
+    function preloadRealPhotos() {
+      VOCAB_DATA.forEach(item => {
+        const img = new Image();
+        img.onload = () => { photoUrlMap[item.id] = item.img; };
+        img.onerror = () => {
+          const backup = `https://loremflickr.com/500/500/${encodeURIComponent(item.kw)}?lock=${item.id.replace('v', '')}`;
+          const img2 = new Image();
+          img2.onload = () => { photoUrlMap[item.id] = backup; };
+          img2.onerror = () => { photoUrlMap[item.id] = getFallbackSvgUrl(item); };
+          img2.src = backup;
+        };
+        img.src = item.img;
+      });
+    }
+
+    /* ==========================================================================
+       3. 全域狀態、音效與語音
+       ========================================================================== */
+    let zhuyinOn = true;
+    let soundOn = true;
+    let stars = 0;
+    let currentChar = '衣';
+    let focusVocabId = null;
+    let selectedPracticeIds = new Set(VOCAB_DATA.map(v => v.id));
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSFX(type) {
+      if (!soundOn) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      if (type === 'tap') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+        gain.gain.setValueAtTime(0.15, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+        osc.start(now);
+        osc.stop(now + 0.08);
+      } else if (type === 'chime') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.setValueAtTime(659.25, now + 0.1);
+        osc.frequency.setValueAtTime(783.99, now + 0.2);
+        osc.frequency.setValueAtTime(1046.5, now + 0.3);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.48);
+        osc.start(now);
+        osc.stop(now + 0.48);
+      } else if (type === 'drum') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(50, now + 0.24);
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      } else if (type === 'thud') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(175, now);
+        osc.frequency.linearRampToValueAtTime(115, now + 0.18);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      }
+    }
+
+    function speak(text, rate = 0.9) {
+      if (!soundOn || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-TW';
+        u.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        const v = voices.find(x => x.lang.includes('zh-TW')) || voices.find(x => x.lang.includes('zh'));
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function earnStar(n = 1) {
+      stars += n;
+      document.getElementById('star-num').textContent = stars;
+      const badge = document.getElementById('star-badge');
+      badge.classList.remove('pop');
+      void badge.offsetWidth;
+      badge.classList.add('pop');
+    }
+
+    function toggleZhuyin() {
+      zhuyinOn = !zhuyinOn;
+      document.body.classList.toggle('hide-zhuyin', !zhuyinOn);
+      const btn = document.getElementById('btn-zhuyin');
+      btn.textContent = zhuyinOn ? '注音：開' : '注音：關';
+      btn.className = zhuyinOn ? 'pill-btn on' : 'pill-btn off';
+      playSFX('tap');
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      const btn = document.getElementById('btn-sound');
+      btn.textContent = soundOn ? '聲音：開' : '聲音：關';
+      btn.className = soundOn ? 'pill-btn on' : 'pill-btn off';
+      if (!soundOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      else playSFX('tap');
+    }
+
+    /* ==========================================================================
+       4. 分區導覽切換
+       ========================================================================== */
+    function switchZone(zone) {
+      stopAllGames();
+      ['map', 'teach', 'review', 'game'].forEach(z => {
+        document.getElementById(`zone-${z}`).style.display = (z === zone) ? 'block' : 'none';
+        document.getElementById(`tab-${z}`).classList.toggle('active', z === zone);
+      });
+      if (zone === 'teach') renderTeachChar(currentChar);
+      if (zone === 'review') renderReviewZone();
+      if (zone === 'game') backToGameLobby(false);
+      playSFX('tap');
+    }
+
+    function goTeachChar() {
+      switchZone('teach');
+      closeTeachFocus();
+    }
+
+    function goTeachVocab() {
+      switchZone('teach');
+      const first = VOCAB_DATA.find(v => v.char === currentChar) || VOCAB_DATA[0];
+      openTeachFocus(first.id);
+    }
+
+    function goReviewTab(sub) {
+      switchZone('review');
+      switchReviewSub(sub);
+    }
+
+    function goGameDirect(gameNum) {
+      switchZone('game');
+      launchGame(gameNum);
+    }
+
+    /* ==========================================================================
+       5. 教學區：9 個生字、詞語卡片、中央跳出左右寫字視窗
+       ========================================================================== */
+    function renderTeachChar(ch) {
+      currentChar = ch;
+      focusVocabId = null;
+
+      document.getElementById('char-selector-grid').innerHTML = CHAR_LIST.map(c => `
+        <div class="char-chip ${c === ch ? 'active' : ''}" onclick="renderTeachChar('${c}')">
+          <div class="char-chip-word">${zyWord(c)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('char-banner').innerHTML = `
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="tianzige-lg">${ch}</div>
+          <div style="font-size: 3rem; font-weight: 900; color: #1E3A8A;">${zyWord(ch)}</div>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn blue" onclick="speak('${ch}', 0.85)">🔊 聽生字</button>
+          <button type="button" class="btn solid" onclick="openWriteModalForText('${ch}')">✍️ 練習寫「${ch}」</button>
+        </div>
+      `;
+
+      document.getElementById('teach-list-view').style.display = 'block';
+      document.getElementById('teach-focus-view').style.display = 'none';
+
+      const list = VOCAB_DATA.filter(v => v.char === ch);
+      document.getElementById('teach-vocab-grid').innerHTML = list.map(item => `
+        <div class="vocab-card" onclick="openTeachFocus('${item.id}')">
+          <div class="vocab-card-art">
+            ${renderVocabPhoto(item)}
+          </div>
+          <div class="vocab-card-word">${zyWord(item.word, item.char)}</div>
+        </div>
+      `).join('');
+
+      speak(ch, 0.85);
+    }
+
+    function openTeachFocus(id) {
+      const item = VOCAB_DATA.find(v => v.id === id);
+      if (!item) return;
+      focusVocabId = id;
+      currentChar = item.char;
+
+      document.getElementById('teach-list-view').style.display = 'none';
+      document.getElementById('teach-focus-view').style.display = 'block';
+
+      document.getElementById('focus-art-box').innerHTML = renderVocabPhoto(item);
+      document.getElementById('focus-word-title').innerHTML = zyWord(item.word, item.char);
+      document.getElementById('focus-sentence-text').innerHTML = zySentence(item.sentence, item.word, item.char);
+
+      playSFX('tap');
+      speak(item.word, 0.9);
+    }
+
+    function closeTeachFocus() {
+      focusVocabId = null;
+      document.getElementById('teach-list-view').style.display = 'block';
+      document.getElementById('teach-focus-view').style.display = 'none';
+    }
+
+    function stepTeachFocus(delta) {
+      const list = VOCAB_DATA.filter(v => v.char === currentChar);
+      const idx = list.findIndex(v => v.id === focusVocabId);
+      const next = list[(idx + delta + list.length) % list.length];
+      openTeachFocus(next.id);
+    }
+
+    function speakFocusWord(rate) {
+      const item = VOCAB_DATA.find(v => v.id === focusVocabId);
+      if (item) {
+        playSFX('tap');
+        speak(item.word, rate);
+      }
+    }
+
+    function speakFocusSentence() {
+      const item = VOCAB_DATA.find(v => v.id === focusVocabId);
+      if (item) {
+        playSFX('tap');
+        speak(item.sentence, 0.9);
+      }
+    }
+
+    /* 中央跳出式寫字視窗 (左右並排、2倍大字) */
+    let writeCharsArray = [];
+
+    function openWriteModal() {
+      const item = VOCAB_DATA.find(v => v.id === focusVocabId);
+      if (!item) return;
+      openWriteModalForText(item.word);
+    }
+
+    function openWriteModalForText(text) {
+      writeCharsArray = Array.from(text);
+      document.getElementById('write-modal-title').innerHTML = `✍️ 練習寫寫看：${zyWord(text)}`;
+      const row = document.getElementById('vocab-write-row');
+      row.innerHTML = writeCharsArray.map((ch, idx) => `
+        <div class="vocab-write-cell">
+          <div class="vocab-write-pad">
+            <canvas id="write-canvas-${idx}" width="310" height="310"></canvas>
+          </div>
+          <button type="button" class="btn" style="min-height: 44px; padding: 6px 14px;" onclick="clearSingleWriteCanvas(${idx})">🧹 重寫「${ch}」</button>
+        </div>
+      `).join('');
+
+      document.getElementById('write-modal').classList.add('open');
+      writeCharsArray.forEach((_, idx) => {
+        clearSingleWriteCanvas(idx);
+        bindWriteCanvasEvents(idx);
+      });
+      playSFX('tap');
+      speak(text, 0.85);
+    }
+
+    function clearSingleWriteCanvas(idx) {
+      const canvas = document.getElementById(`write-canvas-${idx}`);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 310, 310);
+
+      ctx.save();
+      ctx.strokeStyle = '#FED7AA';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 8]);
+      ctx.beginPath();
+      ctx.moveTo(155, 0);
+      ctx.lineTo(155, 310);
+      ctx.moveTo(0, 155);
+      ctx.lineTo(310, 155);
+      ctx.stroke();
+
+      ctx.setLineDash([]);
+      ctx.font = '900 245px "Microsoft JhengHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillText(writeCharsArray[idx], 155, 166);
+      ctx.restore();
+    }
+
+    function clearAllWriteCanvases() {
+      writeCharsArray.forEach((_, idx) => clearSingleWriteCanvas(idx));
+      playSFX('tap');
+    }
+
+    function bindWriteCanvasEvents(idx) {
+      const canvas = document.getElementById(`write-canvas-${idx}`);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let drawing = false;
+
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (cx - r.left) * (310 / r.width),
+          y: (cy - r.top) * (310 / r.height)
+        };
+      };
+
+      const start = (e) => {
+        e.preventDefault();
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+
+      const move = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineWidth = 22;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#EA580C';
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+
+      const end = () => { drawing = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', end);
+    }
+
+    function finishWriteModal() {
+      playSFX('chime');
+      earnStar(1);
+      speak(writeCharsArray.join(''), 0.9);
+      closeWriteModal();
+    }
+
+    function closeWriteModal(e) {
+      if (e && e.target !== document.getElementById('write-modal')) return;
+      document.getElementById('write-modal').classList.remove('open');
+    }
+
+    /* ==========================================================================
+       6. 複習區：第十一課 YouTube 影片 ＋ 黑面琵鷺知識百科
+       ========================================================================== */
+    let currentVideoSrc = 'yt1';
+    let storySceneIdx = 0;
+
+    const STORY_SCENES = [
+      {
+        emoji: '🦆✨',
+        title: '第一幕：遠方來的黑皮',
+        text: '每年秋天的時候，有一群穿著白羽毛、長著黑臉蛋的客人，從遠方的北方飛來臺灣過冬。',
+        img: 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=640&q=85'
+      },
+      {
+        emoji: '🏔️🌊',
+        title: '第二幕：飛過高山和大海',
+        text: '黑皮張開大大的翅膀，在陽光照耀下飛過一座座高山，也飛過寬闊的藍色大海。',
+        img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=640&q=85'
+      },
+      {
+        emoji: '🐟🥄',
+        title: '第三幕：水中找小魚吃',
+        text: '黑皮的嘴巴扁扁長長的，就像一支大湯匙，在水裡左右搖晃就能找到美味的小魚。',
+        img: 'https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=640&q=85'
+      },
+      {
+        emoji: '☀️🏖️',
+        title: '第四幕：陽光下的快樂生活',
+        text: '在溫暖的陽光和美麗的海灘溼地旁，黑皮和同伴們快樂地生活，直到春天才飛回家。',
+        img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=85'
+      }
+    ];
+
+    const KNOWLEDGE_ITEMS = [
+      {
+        icon: '🦆',
+        title: '認識「黑皮」——黑面琵鷺',
+        desc: '黑面琵鷺是珍貴的冬候鳥，每年秋冬會從北方飛到臺南七股等沿海溼地過冬，因為臉部是黑色的、嘴巴像中國樂器「琵琶」而得名。'
+      },
+      {
+        icon: '🥄',
+        title: '湯匙嘴巴怎麼找食物？',
+        desc: '黑面琵鷺會把扁平的長嘴巴伸進淺水裡，一邊走路一邊左右擺動掃描，只要碰到小魚或小蝦就會立刻夾起來吃掉！'
+      },
+      {
+        icon: '😷',
+        title: '生活衛生小幫手（口罩、面紙）',
+        desc: '打噴嚏或流鼻水時，要用面紙遮住口鼻並丟進垃圾桶；去人多的地方或感冒時要戴好口罩保護自己和同學。'
+      },
+      {
+        icon: '🏔️',
+        title: '登山與海邊安全守則',
+        desc: '去爬山走山路時要穿好走的鞋子、跟著大人走；到海灘玩水時要注意海浪與潮汐，不單獨靠近深水區。'
+      }
+    ];
+
+    function renderReviewZone() {
+      setVideoSource(currentVideoSrc);
+      document.getElementById('knowledge-grid').innerHTML = KNOWLEDGE_ITEMS.map(k => `
+        <div class="knowledge-card">
+          <div style="font-size: 2.8rem;">${k.icon}</div>
+          <div style="font-size: 1.45rem; font-weight: 900; color: #14532D;">${k.title}</div>
+          <div style="font-size: 1.18rem; line-height: 1.6; color: #374151; font-weight: 600;">${k.desc}</div>
+          <button type="button" class="btn green" style="align-self: flex-start;" onclick="speak('${k.title}。${k.desc}', 0.9)">🔊 聽說明</button>
+        </div>
+      `).join('');
+    }
+
+    function switchReviewSub(sub) {
+      document.getElementById('review-video-panel').style.display = sub === 'video' ? 'block' : 'none';
+      document.getElementById('review-knowledge-panel').style.display = sub === 'knowledge' ? 'block' : 'none';
+      document.getElementById('btn-rev-video').className = sub === 'video' ? 'btn solid-blue' : 'btn';
+      document.getElementById('btn-rev-knowledge').className = sub === 'knowledge' ? 'btn solid-green' : 'btn';
+      playSFX('tap');
+    }
+
+    function setVideoSource(src) {
+      currentVideoSrc = src;
+      ['yt1', 'yt2', 'story'].forEach(k => {
+        const el = document.getElementById(`vid-src-${k}`);
+        if (el) el.className = (k === src) ? 'btn solid' : 'btn';
+      });
+
+      const stage = document.getElementById('video-stage-content');
+      if (src === 'yt1') {
+        stage.innerHTML = `
+          <div class="yt-frame-wrap">
+            <iframe src="https://www.youtube.com/embed?listType=search&list=%E5%9C%8B%E5%B0%8F%E5%9C%8B%E8%AA%9E%E7%AC%AC%E5%8D%81%E4%B8%80%E8%AA%B2+%E9%81%A0%E6%96%B9%E4%BE%86%E7%9A%84%E9%BB%91%E7%9A%AE"
+                    title="第十一課遠方來的黑皮" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        `;
+      } else if (src === 'yt2') {
+        stage.innerHTML = `
+          <div class="yt-frame-wrap">
+            <iframe src="https://www.youtube.com/embed?listType=search&list=%E9%BB%91%E9%9D%A2%E7%90%B5%E9%B7%BA+%E7%94%9F%E6%85%8B%E4%BB%8B%E7%B4%B9+%E5%85%92%E7%AB%A5"
+                    title="黑面琵鷺生態介紹" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        `;
+      } else {
+        const sc = STORY_SCENES[storySceneIdx];
+        stage.innerHTML = `
+          <div class="story-screen">
+            <div style="border-radius: 16px; overflow: hidden; height: 240px; border: 3px solid #93C5FD;">
+              <img src="${sc.img}" alt="${sc.title}" class="real-photo-img" />
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div style="font-size: 1.65rem; font-weight: 900; color: #B45309;">${sc.emoji} ${sc.title}</div>
+              <div style="font-size: 1.4rem; font-weight: 800; line-height: 1.6;">${sc.text}</div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn blue" onclick="speak('${sc.text}', 0.88)">🔊 朗讀本幕</button>
+                <button type="button" class="btn" onclick="storySceneIdx=(storySceneIdx+3)%4; setVideoSource('story')">◀ 上一幕</button>
+                <button type="button" class="btn solid" onclick="storySceneIdx=(storySceneIdx+1)%4; setVideoSource('story')">下一幕 ▶</button>
+              </div>
+            </div>
+          </div>
+        `;
+        speak(sc.text, 0.88);
+      }
+    }
+
+    /* ==========================================================================
+       7. 遊戲區：自訂練習字詞設定器 ＋ 4 款互動遊戲
+       ========================================================================== */
+    let currentGameNum = null;
+
+    function getActiveGamePool() {
+      const pool = VOCAB_DATA.filter(v => selectedPracticeIds.has(v.id));
+      return pool.length > 0 ? pool : VOCAB_DATA;
+    }
+
+    function toggleWordPicker() {
+      const panel = document.getElementById('word-picker-panel');
+      const isOpen = panel.style.display === 'block';
+      panel.style.display = isOpen ? 'none' : 'block';
+      if (!isOpen) renderWordPicker();
+      playSFX('tap');
+    }
+
+    function renderWordPicker() {
+      document.getElementById('picker-groups-container').innerHTML = CHAR_LIST.map(ch => {
+        const words = VOCAB_DATA.filter(v => v.char === ch);
+        const allChChecked = words.every(w => selectedPracticeIds.has(w.id));
+        return `
+          <div class="picker-group">
+            <div style="display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 1.35rem; font-weight: 900;">生字「${ch}」</span>
+              <button type="button" class="btn ${allChChecked ? 'green' : ''}" style="min-height: 38px; padding: 4px 12px; font-size: 1rem;" onclick="toggleCharGroupWords('${ch}')">
+                ${allChChecked ? '✔ 已全選本字' : '全選本字詞語'}
+              </button>
+            </div>
+            <div class="picker-words-row">
+              ${words.map(w => {
+                const isChk = selectedPracticeIds.has(w.id);
+                return `
+                  <button type="button" class="picker-word-btn ${isChk ? 'checked' : ''}" onclick="toggleSinglePracticeWord('${w.id}')">
+                    <img src="${getVocabPhotoUrl(w)}" alt="${w.word}" style="width: 32px; height: 32px; border-radius: 8px; object-fit: cover;" onerror="window.handlePhotoError(this, '${w.id}')" />
+                    <span>${w.word}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSinglePracticeWord(id) {
+      if (selectedPracticeIds.has(id)) {
+        if (selectedPracticeIds.size > 1) selectedPracticeIds.delete(id);
+      } else {
+        selectedPracticeIds.add(id);
+      }
+      document.getElementById('selected-count-badge').textContent = selectedPracticeIds.size;
+      renderWordPicker();
+      playSFX('tap');
+    }
+
+    function toggleCharGroupWords(ch) {
+      const words = VOCAB_DATA.filter(v => v.char === ch);
+      const allChChecked = words.every(w => selectedPracticeIds.has(w.id));
+      if (allChChecked) {
+        words.forEach(w => {
+          if (selectedPracticeIds.size > 1) selectedPracticeIds.delete(w.id);
+        });
+      } else {
+        words.forEach(w => selectedPracticeIds.add(w.id));
+      }
+      document.getElementById('selected-count-badge').textContent = selectedPracticeIds.size;
+      renderWordPicker();
+      playSFX('tap');
+    }
+
+    function selectAllPracticeWords(flag) {
+      if (flag) {
+        selectedPracticeIds = new Set(VOCAB_DATA.map(v => v.id));
+      } else {
+        selectedPracticeIds = new Set([VOCAB_DATA[0].id]);
+      }
+      document.getElementById('selected-count-badge').textContent = selectedPracticeIds.size;
+      renderWordPicker();
+      playSFX('tap');
+    }
+
+    function applyPracticeWords() {
+      document.getElementById('word-picker-panel').style.display = 'none';
+      playSFX('chime');
+      if (currentGameNum) launchGame(currentGameNum);
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function stopAllGames() {
+      stopVTaikoLoop();
+      stopPlaneLoop();
+    }
+
+    function backToGameLobby(sfx = true) {
+      currentGameNum = null;
+      stopAllGames();
+      document.getElementById('game-lobby-view').style.display = 'block';
+      document.getElementById('game-play-view').style.display = 'none';
+      document.getElementById('btn-back-gamemenu').style.display = 'none';
+      if (sfx) playSFX('tap');
+    }
+
+    function launchGame(num) {
+      currentGameNum = num;
+      stopAllGames();
+      document.getElementById('game-lobby-view').style.display = 'none';
+      document.getElementById('game-play-view').style.display = 'block';
+      document.getElementById('btn-back-gamemenu').style.display = 'inline-flex';
+      playSFX('tap');
+
+      if (num === 1) startListenGame();
+      else if (num === 2) startTaikoGame();
+      else if (num === 3) startPuzzleGame();
+      else if (num === 4) startPlaneGame();
+    }
+
+    /* --------------------------------------------------------------------------
+       遊戲 1：🔊 聽音選詞 (純真實圖片卡片，不放國字)
+       -------------------------------------------------------------------------- */
+    let g1ChoiceCnt = 3;
+    let g1Ans = null;
+    let g1Locked = false;
+
+    function startListenGame() {
+      document.getElementById('active-game-title').textContent = '🔊 聽音選詞';
+      document.getElementById('active-game-controls').innerHTML = `
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn ${g1ChoiceCnt === 3 ? 'solid' : ''}" style="min-height: 42px; padding: 6px 14px;" onclick="g1ChoiceCnt=3; startListenGame();">簡單</button>
+          <button type="button" class="btn ${g1ChoiceCnt === 4 ? 'solid' : ''}" style="min-height: 42px; padding: 6px 14px;" onclick="g1ChoiceCnt=4; startListenGame();">挑戰</button>
+        </div>
+      `;
+      nextListenRound();
+    }
+
+    function nextListenRound() {
+      g1Locked = false;
+      const activePool = shuffleArr(getActiveGamePool());
+      g1Ans = activePool[0];
+      const distractors = shuffleArr(VOCAB_DATA.filter(v => v.id !== g1Ans.id)).slice(0, g1ChoiceCnt - 1);
+      const options = shuffleArr([g1Ans, ...distractors]);
+
+      document.getElementById('active-game-body').innerHTML = `
+        <div style="text-align: center; margin-bottom: 14px;">
+          <button type="button" class="btn blue" style="font-size: 1.75rem; padding: 14px 32px;" onclick="speak('${g1Ans.word}', 0.88)">🔊</button>
+        </div>
+        <div class="g1-grid">
+          ${options.map(opt => `
+            <div class="g1-card" id="g1-opt-${opt.id}" onclick="checkListenOpt('${opt.id}')">
+              <div style="width: 100%; height: 210px; border-radius: 16px; overflow: hidden;">
+                ${renderVocabPhoto(opt)}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      setTimeout(() => speak(g1Ans.word, 0.88), 200);
+    }
+
+    function checkListenOpt(id) {
+      if (g1Locked) return;
+      const el = document.getElementById(`g1-opt-${id}`);
+      if (id === g1Ans.id) {
+        g1Locked = true;
+        el.classList.add('ok');
+        playSFX('chime');
+        earnStar(1);
+        speak(g1Ans.word, 0.92);
+        setTimeout(() => { if (currentGameNum === 1) nextListenRound(); }, 1200);
+      } else {
+        el.classList.add('no');
+        playSFX('thud');
+        setTimeout(() => el.classList.remove('no'), 400);
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       遊戲 2：🥁 太鼓達人 (由上而下掉落鼓點)
+       -------------------------------------------------------------------------- */
+    let taikoRAF = null;
+    let taikoSpeed = 1.65;
+    let taikoTarget = null;
+    let taikoNotes = [];
+    let taikoHits = 0;
+    let taikoSpawnClock = 0;
+
+    function stopVTaikoLoop() {
+      if (taikoRAF) {
+        cancelAnimationFrame(taikoRAF);
+        taikoRAF = null;
+      }
+    }
+
+    function startTaikoGame() {
+      document.getElementById('active-game-title').textContent = '🥁 太鼓達人';
+      document.getElementById('active-game-controls').innerHTML = `
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn ${taikoSpeed < 2 ? 'solid' : ''}" style="min-height: 42px; padding: 6px 14px;" onclick="taikoSpeed=1.65; startTaikoGame();">慢速</button>
+          <button type="button" class="btn ${taikoSpeed >= 2 ? 'solid' : ''}" style="min-height: 42px; padding: 6px 14px;" onclick="taikoSpeed=2.55; startTaikoGame();">正常</button>
+        </div>
+      `;
+      initTaikoRound();
+    }
+
+    function initTaikoRound() {
+      stopVTaikoLoop();
+      const pool = getActiveGamePool();
+      taikoTarget = pool[Math.floor(Math.random() * pool.length)];
+      taikoNotes = [];
+      taikoHits = 0;
+      taikoSpawnClock = 10;
+
+      document.getElementById('active-game-body').innerHTML = `
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px;">
+          <div style="width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span style="font-size: 2.35rem; font-weight: 900;">${zyWord(taikoTarget.word, taikoTarget.char)}</span>
+              <button type="button" class="btn blue" style="min-height: 44px; padding: 6px 14px;" onclick="speak('${taikoTarget.word}', 0.88)">🔊</button>
+            </div>
+            <div style="font-size: 1.5rem; font-weight: 900;">⭐ <span id="taiko-score-num">0</span> / 3</div>
+          </div>
+
+          <div class="vtaiko-stage" id="vtaiko-stage">
+            <div class="vtaiko-hit-zone"></div>
+            <div id="vtaiko-layer"></div>
+          </div>
+
+          <button type="button" class="drum-pad-btn" onclick="hitTaikoDrum()">🥁</button>
+        </div>
+      `;
+      speak(taikoTarget.word, 0.88);
+      loopTaiko();
+    }
+
+    function loopTaiko() {
+      if (currentGameNum !== 2) return;
+      taikoSpawnClock--;
+      if (taikoSpawnClock <= 0) {
+        const layer = document.getElementById('vtaiko-layer');
+        if (layer) {
+          const isTarget = Math.random() < 0.55;
+          const others = VOCAB_DATA.filter(v => v.id !== taikoTarget.id);
+          const item = isTarget ? taikoTarget : others[Math.floor(Math.random() * others.length)];
+          const el = document.createElement('div');
+          el.className = 'vtaiko-note';
+          el.style.top = '-130px';
+          el.innerHTML = renderVocabPhoto(item);
+          const noteObj = { y: -130, item, el, done: false };
+          el.onclick = () => scoreTaikoNote(noteObj);
+          layer.appendChild(el);
+          taikoNotes.push(noteObj);
+        }
+        taikoSpawnClock = taikoSpeed < 2 ? 120 : 82;
+      }
+
+      const stage = document.getElementById('vtaiko-stage');
+      const maxH = stage ? stage.clientHeight : 390;
+      for (let i = taikoNotes.length - 1; i >= 0; i--) {
+        const n = taikoNotes[i];
+        if (n.done) continue;
+        n.y += taikoSpeed;
+        n.el.style.top = n.y + 'px';
+        if (n.y > maxH + 20) {
+          n.el.remove();
+          taikoNotes.splice(i, 1);
+        }
+      }
+      taikoRAF = requestAnimationFrame(loopTaiko);
+    }
+
+    function hitTaikoDrum() {
+      playSFX('drum');
+      const stage = document.getElementById('vtaiko-stage');
+      const targetCenter = (stage ? stage.clientHeight : 390) - 18 - 71;
+      let best = null;
+      let bestDist = Infinity;
+      for (const n of taikoNotes) {
+        if (n.done) continue;
+        const dist = Math.abs((n.y + 62) - targetCenter);
+        if (dist < 115 && dist < bestDist) {
+          bestDist = dist;
+          best = n;
+        }
+      }
+      if (best) scoreTaikoNote(best);
+    }
+
+    function scoreTaikoNote(noteObj) {
+      if (noteObj.done) return;
+      if (noteObj.item.id === taikoTarget.id) {
+        noteObj.done = true;
+        noteObj.el.style.transform = 'translateX(-50%) scale(1.4)';
+        noteObj.el.style.opacity = '0';
+        noteObj.el.style.transition = 'all 0.28s ease';
+        setTimeout(() => noteObj.el.remove(), 280);
+        taikoHits++;
+        const elScore = document.getElementById('taiko-score-num');
+        if (elScore) elScore.textContent = taikoHits;
+        playSFX('chime');
+        speak(taikoTarget.word, 0.95);
+        if (taikoHits >= 3) {
+          stopVTaikoLoop();
+          earnStar(1);
+          setTimeout(() => { if (currentGameNum === 2) initTaikoRound(); }, 1300);
+        }
+      } else {
+        playSFX('thud');
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       遊戲 3：🧩 圖片拼拼樂 (簡單 4 塊有數字 / 挑戰 6 塊無數字)
+       -------------------------------------------------------------------------- */
+    let puzWord = VOCAB_DATA[0];
+    let puzLevel = 'easy';
+    let puzBoard = [];
+    let puzPieces = [];
+    let puzPicked = null;
+
+    function startPuzzleGame() {
+      const pool = getActiveGamePool();
+      if (!pool.some(v => v.id === puzWord.id)) puzWord = pool[0];
+
+      document.getElementById('active-game-title').textContent = '🧩 圖片拼拼樂';
+      document.getElementById('active-game-controls').innerHTML = `
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn ${puzLevel === 'easy' ? 'solid' : ''}" style="min-height: 42px; padding: 6px 14px;" onclick="puzLevel='easy'; startPuzzleGame();">簡單</button>
+          <button type="button" class="btn ${puzLevel === 'hard' ? 'solid' : ''}" style="min-height: 42px; padding: 6px 14px;" onclick="puzLevel='hard'; startPuzzleGame();">挑戰</button>
+          <button type="button" class="btn" style="min-height: 42px; padding: 6px 12px;" onclick="buildPuzzleBoard()">🔄</button>
+        </div>
+      `;
+      buildPuzzleBoard();
+    }
+
+    function buildPuzzleBoard() {
+      puzPicked = null;
+      const pool = getActiveGamePool();
+      const cols = puzLevel === 'easy' ? 2 : 3;
+      const rows = 2;
+      const total = cols * rows;
+      puzBoard = new Array(total).fill(null);
+      puzPieces = shuffleArr(Array.from({ length: total }, (_, idx) => ({ idx, placed: false })));
+      const imgUrl = getVocabPhotoUrl(puzWord);
+
+      document.getElementById('active-game-body').innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px;">
+          ${pool.map(w => `
+            <button type="button" class="btn ${w.id === puzWord.id ? 'solid' : ''}" style="min-height: 40px; padding: 4px 12px; font-size: 1.05rem;" onclick="puzWord=VOCAB_DATA.find(x=>x.id==='${w.id}'); buildPuzzleBoard();">
+              ${w.word}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="puzzle-area">
+          <div>
+            <div style="text-align: center; font-size: 1.8rem; font-weight: 900; margin-bottom: 8px;">${zyWord(puzWord.word)}</div>
+            <div class="puzzle-board ${cols === 2 ? 'g2x2' : 'g3x2'}">
+              ${Array.from({ length: total }, (_, s) => `
+                <div class="p-slot" id="p-slot-${s}" onclick="tapPuzzleSlot(${s})" ondragover="event.preventDefault()" ondrop="dropPuzzleSlot(event, ${s})">
+                  ${puzLevel === 'easy' ? `<span class="num-tag">${s + 1}</span>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div id="puzzle-right-area">
+            <div class="puzzle-tray ${cols === 2 ? 't2x2' : 't3x2'}">
+              ${puzPieces.map((p, i) => {
+                const c = p.idx % cols;
+                const r = Math.floor(p.idx / cols);
+                const bx = (c / (cols - 1)) * 100;
+                const by = (r / (rows - 1)) * 100;
+                return `
+                  <div class="p-piece" id="p-piece-${i}" draggable="true" ondragstart="dragPuzzlePiece(event, ${i})" onclick="tapPuzzlePiece(${i})"
+                       style="background-image: url('${imgUrl}'); background-size: ${cols * 100}% ${rows * 100}%; background-position: ${bx}% ${by}%;">
+                    ${puzLevel === 'easy' ? `<span class="num-tag">${p.idx + 1}</span>` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function dragPuzzlePiece(e, i) {
+      puzPicked = i;
+      if (e.dataTransfer) e.dataTransfer.setData('text/plain', String(i));
+    }
+
+    function tapPuzzlePiece(i) {
+      if (puzPieces[i].placed) return;
+      puzPicked = i;
+      document.querySelectorAll('.p-piece').forEach(el => el.classList.remove('picked'));
+      document.getElementById(`p-piece-${i}`).classList.add('picked');
+      playSFX('tap');
+    }
+
+    function dropPuzzleSlot(e, s) {
+      e.preventDefault();
+      const raw = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+      const i = raw !== '' ? Number(raw) : puzPicked;
+      if (i !== null && !isNaN(i)) tryPlacePuzzle(i, s);
+    }
+
+    function tapPuzzleSlot(s) {
+      if (puzPicked !== null) tryPlacePuzzle(puzPicked, s);
+    }
+
+    function tryPlacePuzzle(i, s) {
+      const piece = puzPieces[i];
+      if (!piece || piece.placed || puzBoard[s] !== null) return;
+      if (piece.idx === s) {
+        piece.placed = true;
+        puzBoard[s] = i;
+        puzPicked = null;
+
+        const pEl = document.getElementById(`p-piece-${i}`);
+        const sEl = document.getElementById(`p-slot-${s}`);
+        pEl.classList.remove('picked');
+        pEl.classList.add('placed');
+        sEl.classList.add('done');
+
+        const cols = puzLevel === 'easy' ? 2 : 3;
+        const rows = 2;
+        const c = s % cols;
+        const r = Math.floor(s / cols);
+        sEl.style.backgroundImage = `url('${getVocabPhotoUrl(puzWord)}')`;
+        sEl.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+        sEl.style.backgroundPosition = `${(c / (cols - 1)) * 100}% ${(r / (rows - 1)) * 100}%`;
+
+        playSFX('tap');
+
+        if (puzBoard.every(x => x !== null)) {
+          playSFX('chime');
+          speak(puzWord.word, 0.9);
+          document.getElementById('puzzle-right-area').innerHTML = `
+            <div style="text-align: center; padding: 20px;">
+              <button type="button" class="btn solid" style="font-size: 1.55rem; padding: 16px 26px;" onclick="earnStar(1); playSFX('chime'); nextPuzzleWord();">
+                ⭐ 說出意思！
+              </button>
+            </div>
+          `;
+        }
+      } else {
+        playSFX('thud');
+      }
+    }
+
+    function nextPuzzleWord() {
+      const pool = getActiveGamePool();
+      const idx = pool.findIndex(v => v.id === puzWord.id);
+      puzWord = pool[(idx + 1) % pool.length];
+      buildPuzzleBoard();
+    }
+
+    /* --------------------------------------------------------------------------
+       遊戲 4：✈️ 飛機噴射雲 (Wordwall 飛機遊戲風格，雲上顯示詞語真實圖片)
+       -------------------------------------------------------------------------- */
+    let planeRAF = null;
+    let planeY = 185;
+    let planeTarget = null;
+    let planeClouds = [];
+    let planeHearts = 3;
+    let planeHits = 0;
+
+    function stopPlaneLoop() {
+      if (planeRAF) {
+        cancelAnimationFrame(planeRAF);
+        planeRAF = null;
+      }
+    }
+
+    function startPlaneGame() {
+      planeHearts = 3;
+      planeHits = 0;
+      document.getElementById('active-game-title').textContent = '✈️ 飛機噴射雲';
+      document.getElementById('active-game-controls').innerHTML = `
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn" style="min-height: 42px; padding: 6px 14px;" onclick="movePlaneBy(-55)">⬆ 向上飛</button>
+          <button type="button" class="btn" style="min-height: 42px; padding: 6px 14px;" onclick="movePlaneBy(55)">⬇ 向下飛</button>
+        </div>
+      `;
+      nextPlaneWave();
+    }
+
+    function nextPlaneWave() {
+      stopPlaneLoop();
+      const pool = shuffleArr(getActiveGamePool());
+      planeTarget = pool[0];
+      const others = shuffleArr(VOCAB_DATA.filter(v => v.id !== planeTarget.id)).slice(0, 2);
+      const waveItems = shuffleArr([planeTarget, ...others]);
+      planeY = 180;
+
+      document.getElementById('active-game-body').innerHTML = `
+        <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px;">
+          <span style="font-size: 2.3rem; font-weight: 900;">${zyWord(planeTarget.word, planeTarget.char)}</span>
+          <button type="button" class="btn blue" style="min-height: 44px; padding: 6px 14px;" onclick="speak('${planeTarget.word}', 0.88)">🔊</button>
+          <span style="font-size: 1.4rem; font-weight: 900; color: #DC2626;">❤️ × <span id="plane-hearts-num">${planeHearts}</span></span>
+          <span style="font-size: 1.4rem; font-weight: 900; color: #15803D;">⭐ <span id="plane-hits-num">${planeHits}</span> / 3</span>
+        </div>
+
+        <div class="plane-sky-stage" id="plane-sky-stage" onclick="handleSkyTap(event)">
+          <!-- 飛機角色 -->
+          <div class="plane-actor" id="plane-actor" style="top: ${planeY}px;">
+            <svg viewBox="0 0 120 64" width="112" height="64">
+              <ellipse cx="62" cy="36" rx="44" ry="15" fill="#F97316" stroke="#7C2D12" stroke-width="3"/>
+              <polygon points="18,36 4,14 28,28" fill="#EA580C" stroke="#7C2D12" stroke-width="3"/>
+              <polygon points="52,32 76,12 86,32" fill="#FACC15" stroke="#854D0E" stroke-width="3"/>
+              <polygon points="48,42 72,58 82,42" fill="#FACC15" stroke="#854D0E" stroke-width="3"/>
+              <ellipse cx="82" cy="32" rx="14" ry="8" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+              <circle cx="107" cy="36" r="6" fill="#FACC15" stroke="#7C2D12" stroke-width="2.5"/>
+              <line x1="112" y1="18" x2="112" y2="54" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div id="plane-clouds-layer"></div>
+        </div>
+      `;
+
+      const layer = document.getElementById('plane-clouds-layer');
+      const stageW = document.getElementById('plane-sky-stage')?.clientWidth || 860;
+      const laneYs = [28, 158, 288];
+      planeClouds = waveItems.map((item, idx) => {
+        const startX = stageW + 60 + idx * 110;
+        const topY = laneYs[idx];
+        const el = document.createElement('div');
+        el.className = 'sky-cloud';
+        el.style.left = startX + 'px';
+        el.style.top = topY + 'px';
+        el.innerHTML = `<div class="sky-cloud-art">${renderVocabPhoto(item)}</div>`;
+        const cloudObj = { x: startX, y: topY, item, el, resolved: false };
+        el.onclick = (ev) => {
+          ev.stopPropagation();
+          planeY = Math.max(10, Math.min(350, topY + 24));
+          const actor = document.getElementById('plane-actor');
+          if (actor) actor.style.top = planeY + 'px';
+          resolveCloudCollision(cloudObj);
+        };
+        layer.appendChild(el);
+        return cloudObj;
+      });
+
+      speak(planeTarget.word, 0.88);
+      loopPlaneGame();
+    }
+
+    function movePlaneBy(deltaY) {
+      planeY = Math.max(12, Math.min(350, planeY + deltaY));
+      const actor = document.getElementById('plane-actor');
+      if (actor) actor.style.top = planeY + 'px';
+      playSFX('tap');
+    }
+
+    function handleSkyTap(e) {
+      const stage = document.getElementById('plane-sky-stage');
+      if (!stage) return;
+      const rect = stage.getBoundingClientRect();
+      const clickY = e.clientY - rect.top - 32;
+      planeY = Math.max(12, Math.min(350, clickY));
+      const actor = document.getElementById('plane-actor');
+      if (actor) actor.style.top = planeY + 'px';
+    }
+
+    function resolveCloudCollision(c) {
+      if (c.resolved) return;
+      c.resolved = true;
+      if (c.item.id === planeTarget.id) {
+        c.el.classList.add('hit-ok');
+        planeHits++;
+        const hEl = document.getElementById('plane-hits-num');
+        if (hEl) hEl.textContent = planeHits;
+        playSFX('chime');
+        speak(planeTarget.word, 0.95);
+        stopPlaneLoop();
+        if (planeHits >= 3) {
+          earnStar(1);
+          planeHits = 0;
+        }
+        setTimeout(() => { if (currentGameNum === 4) nextPlaneWave(); }, 1050);
+      } else {
+        c.el.classList.add('hit-no');
+        planeHearts = Math.max(1, planeHearts - 1);
+        const heartEl = document.getElementById('plane-hearts-num');
+        if (heartEl) heartEl.textContent = planeHearts;
+        playSFX('thud');
+      }
+    }
+
+    function loopPlaneGame() {
+      if (currentGameNum !== 4) return;
+      const planeCenterY = planeY + 32;
+
+      for (const c of planeClouds) {
+        if (c.resolved) continue;
+        c.x -= 2.2;
+        c.el.style.left = c.x + 'px';
+
+        // 檢測飛機與雲朵碰撞
+        const cloudCenterY = c.y + 56;
+        if (c.x < 152 && c.x > 10 && Math.abs(planeCenterY - cloudCenterY) < 62) {
+          resolveCloudCollision(c);
+          return;
+        }
+      }
+
+      // 若全部雲朵飄出左側尚未命中，重新發送一波
+      if (planeClouds.every(c => c.x < -210 || c.resolved)) {
+        stopPlaneLoop();
+        setTimeout(() => { if (currentGameNum === 4) nextPlaneWave(); }, 400);
+        return;
+      }
+
+      planeRAF = requestAnimationFrame(loopPlaneGame);
+    }
+
+    /* ==========================================================================
+       8. 頁面初始化與鍵盤方向鍵支援
+       ========================================================================== */
+    window.addEventListener('keydown', (e) => {
+      if (currentGameNum === 2 && e.code === 'Space') {
+        e.preventDefault();
+        hitTaikoDrum();
+      } else if (currentGameNum === 4) {
+        if (e.key === 'ArrowUp') { e.preventDefault(); movePlaneBy(-55); }
+        if (e.key === 'ArrowDown') { e.preventDefault(); movePlaneBy(55); }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      preloadRealPhotos();
+      renderTeachChar('衣');
+      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+    });
+  </script>
+</body>
+</html>
