@@ -335,22 +335,22 @@
           </div>
         </div>
 
-        <!-- 第一段內容區塊 -->
+        <!-- 課文朗讀大卡片（全部段落共用，隨段落切換自動更新） -->
         <div id="comic-para-1" class="space-y-5">
           <!-- 課文朗讀大卡片 -->
           <div class="zone-card p-5 sm:p-6 bg-amber-50/95 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <span class="px-4 py-1.5 rounded-full bg-purple-600 text-white font-black text-base">第一段課文</span>
-              <button onclick="speakText(paragraphOneText, false)" class="yellow-action-btn px-5 py-2.5 font-black text-base sm:text-lg flex items-center gap-2 cursor-pointer">
-                🔊 朗讀第一段
+              <span id="comicParaTitle" class="px-4 py-1.5 rounded-full bg-purple-600 text-white font-black text-base">第一段課文</span>
+              <button onclick="readCurrentParagraph()" class="yellow-action-btn px-5 py-2.5 font-black text-base sm:text-lg flex items-center gap-2 cursor-pointer">
+                🔊 朗讀這一段
               </button>
             </div>
-            <p class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed tracking-wide">
+            <p id="comicParaText" class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed tracking-wide">
               黑皮穿著白色的大衣，戴著黑色的面具，飛起來就像美麗的舞者。他和同伴們飛過高山，越過海洋，從寒冷的北方，來到溫暖的河口。
             </p>
           </div>
 
-          <!-- 單格放大模式 -->
+          <!-- 單格放大模式（第一～四段皆統一一次一張圖） -->
           <div id="comic-single-mode" class="zone-card p-5 sm:p-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <span id="comicPanelBadge" class="px-4 py-1.5 rounded-full bg-purple-100 border-2 border-purple-400 text-purple-900 font-black text-base sm:text-lg">第 1 格／共 4 格</span>
@@ -379,475 +379,7 @@
 
           <!-- 底部閱讀完成鼓勵按鈕 -->
           <div class="text-center pt-2">
-            <button onclick="speakText('太棒了！你讀完第一段課文漫畫，獲得一顆星星！', true)" class="yellow-action-btn px-8 py-4 text-xl sm:text-2xl font-black cursor-pointer">
-              ⭐ 我讀完了！（獲得星星）
-            </button>
-          </div>
-        </div>
-
-        <!-- 第二段內容區塊 -->
-        <div id="comic-para-2" class="hidden space-y-5">
-          <!-- 課文朗讀大卡片 -->
-          <div class="zone-card p-5 sm:p-6 bg-amber-50/95 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <span class="px-4 py-1.5 rounded-full bg-purple-600 text-white font-black text-base">第二段課文</span>
-              <button onclick="speakText(paragraphTwoText, false)" class="yellow-action-btn px-5 py-2.5 font-black text-base sm:text-lg flex items-center gap-2 cursor-pointer">
-                🔊 朗讀第二段
-              </button>
-            </div>
-            <p class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed tracking-wide">
-              這是黑皮第一次飛往南方，他好奇的東看西看，說：「這裡真的有好多魚呢！」聽到黑皮的話，同伴們忙著從空中飛下來，把黑黑扁扁的大嘴伸進水中找魚吃。過了一會兒，大家都吃得好飽！
-            </p>
-          </div>
-
-          <!-- 第二段四格漫畫分鏡卡片 -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 1 格：好奇的東看西看</span>
-                <button onclick="speakText('這是黑皮第一次飛往南方，他好奇的東看西看', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-sky-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="165" fill="#bae6fd"/>
-                  <ellipse cx="90" cy="55" rx="45" ry="20" fill="#ffffff" opacity="0.9"/>
-                  <ellipse cx="310" cy="45" rx="50" ry="22" fill="#ffffff" opacity="0.9"/>
-                  <circle cx="340" cy="50" r="26" fill="#fde047"/>
-                  <rect y="160" width="400" height="90" fill="#86efac"/>
-                  <ellipse cx="200" cy="215" rx="180" ry="38" fill="#7dd3fc"/>
-                  <!-- 蘆葦草 -->
-                  <path d="M40 200 Q35 160 25 140 M50 200 Q55 155 68 135 M350 205 Q355 165 370 145 M338 205 Q332 165 320 148" stroke="#15803d" stroke-width="5" stroke-linecap="round" fill="none"/>
-                  <!-- 黑皮（好奇看旁邊） -->
-                  <line x1="185" y1="165" x2="180" y2="205" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-                  <line x1="210" y1="165" x2="215" y2="205" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-                  <ellipse cx="195" cy="145" rx="42" ry="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                  <path d="M170 135 Q195 100 220 120" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                  <path d="M210 130 Q218 88 238 85" stroke="#ffffff" stroke-width="22" stroke-linecap="round" fill="none"/>
-                  <!-- 黑面與湯匙嘴 -->
-                  <circle cx="242" cy="84" r="16" fill="#1e293b"/>
-                  <circle cx="246" cy="80" r="4" fill="#ffffff"/>
-                  <circle cx="247" cy="80" r="2" fill="#0f172a"/>
-                  <path d="M254 84 L305 94 Q316 96 314 103 Q311 110 299 107 L252 93 Z" fill="#1e293b"/>
-                  <!-- 問號與閃亮好奇符號 -->
-                  <text x="190" y="75" font-size="34" font-weight="900" fill="#f59e0b">？</text>
-                  <path d="M280 65 L292 60 M282 75 L296 75" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">這是黑皮第一次飛往南方，他好奇的東看西看</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 2 格：好多魚呢！</span>
-                <button onclick="speakText('說：「這裡真的有好多魚呢！」', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-emerald-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="120" fill="#bae6fd"/>
-                  <rect y="115" width="400" height="135" fill="#38bdf8"/>
-                  <path d="M0 125 Q50 110 100 125 T200 125 T300 125 T400 125" fill="none" stroke="#e0f2fe" stroke-width="5"/>
-                  <!-- 水中好多可愛小魚 -->
-                  <g transform="translate(80,165)">
-                    <ellipse cx="0" cy="0" rx="22" ry="12" fill="#fb923c"/>
-                    <polygon points="-18,0 -34,-12 -34,12" fill="#fb923c"/>
-                    <circle cx="10" cy="-3" r="3" fill="#0f172a"/>
-                  </g>
-                  <g transform="translate(185,195)">
-                    <ellipse cx="0" cy="0" rx="25" ry="13" fill="#fde047"/>
-                    <polygon points="20,0 38,-12 38,12" fill="#fde047"/>
-                    <circle cx="-11" cy="-3" r="3" fill="#0f172a"/>
-                  </g>
-                  <g transform="translate(300,165)">
-                    <ellipse cx="0" cy="0" rx="20" ry="11" fill="#f472b6"/>
-                    <polygon points="16,0 32,-10 32,10" fill="#f472b6"/>
-                    <circle cx="-8" cy="-2" r="2.5" fill="#0f172a"/>
-                  </g>
-                  <g transform="translate(130,220)">
-                    <ellipse cx="0" cy="0" rx="18" ry="9" fill="#a78bfa"/>
-                    <polygon points="-14,0 -27,-8 -27,8" fill="#a78bfa"/>
-                  </g>
-                  <g transform="translate(265,220)">
-                    <ellipse cx="0" cy="0" rx="19" ry="10" fill="#4ade80"/>
-                    <polygon points="15,0 28,-8 28,8" fill="#4ade80"/>
-                  </g>
-                  <!-- 黑皮開心俯看 -->
-                  <path d="M55 92 Q100 50 150 75 Q175 88 180 105" stroke="#ffffff" stroke-width="24" stroke-linecap="round" fill="none"/>
-                  <circle cx="185" cy="92" r="15" fill="#1e293b"/>
-                  <circle cx="189" cy="89" r="3.5" fill="#ffffff"/>
-                  <path d="M196 96 L232 110 Q239 114 235 120 Q229 124 220 118 L192 103 Z" fill="#1e293b"/>
-                  <!-- 對話框 -->
-                  <rect x="210" y="18" width="170" height="46" rx="18" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>
-                  <text x="295" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#b45309">好多魚呢！</text>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">說：「這裡真的有好多魚呢！」</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 3 格：伸進水中找魚吃</span>
-                <button onclick="speakText('聽到黑皮的話，同伴們忙著從空中飛下來，把黑黑扁扁的大嘴伸進水中找魚吃。', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-cyan-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="145" fill="#bae6fd"/>
-                  <rect y="145" width="400" height="105" fill="#38bdf8"/>
-                  <path d="M0 148 Q40 138 80 148 T160 148 T240 148 T320 148 T400 148" fill="none" stroke="#e0f2fe" stroke-width="4"/>
-                  <!-- 遠方飛下的同伴 -->
-                  <path d="M60 55 Q85 35 110 55 Q130 35 155 55" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-                  <circle cx="155" cy="57" r="6" fill="#1e293b"/>
-                  <!-- 左邊黑皮低頭把嘴伸進水中 -->
-                  <line x1="125" y1="128" x2="120" y2="178" stroke="#1e293b" stroke-width="5"/>
-                  <line x1="145" y1="128" x2="150" y2="178" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="135" cy="108" rx="40" ry="24" fill="#ffffff"/>
-                  <path d="M168 106 Q198 118 205 158" stroke="#ffffff" stroke-width="18" stroke-linecap="round" fill="none"/>
-                  <circle cx="206" cy="148" r="12" fill="#1e293b"/>
-                  <path d="M206 154 L222 198 Q220 206 208 202 L198 158 Z" fill="#1e293b"/>
-                  <!-- 水波與小魚 -->
-                  <ellipse cx="212" cy="160" rx="28" ry="6" fill="none" stroke="#ffffff" stroke-width="3"/>
-                  <ellipse cx="255" cy="205" rx="18" ry="9" fill="#fb923c"/>
-                  <polygon points="270,205 282,197 282,213" fill="#fb923c"/>
-                  <!-- 右邊同伴也找魚 -->
-                  <line x1="305" y1="128" x2="302" y2="178" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="310" cy="112" rx="34" ry="21" fill="#ffffff"/>
-                  <path d="M284 114 Q265 130 262 155" stroke="#ffffff" stroke-width="16" stroke-linecap="round" fill="none"/>
-                  <circle cx="262" cy="146" r="10" fill="#1e293b"/>
-                  <path d="M260 152 L248 188 Q254 195 262 188 L268 154 Z" fill="#1e293b"/>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">聽到黑皮的話，同伴們忙著從空中飛下來，把黑黑扁扁的大嘴伸進水中找魚吃。</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 4 格：吃得好飽！</span>
-                <button onclick="speakText('過了一會兒，大家都吃得好飽！', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-amber-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="150" fill="#fef3c7"/>
-                  <circle cx="200" cy="80" r="62" fill="#fde047" opacity="0.55"/>
-                  <rect y="150" width="400" height="100" fill="#86efac"/>
-                  <ellipse cx="200" cy="215" rx="185" ry="30" fill="#7dd3fc"/>
-                  <!-- 左邊吃飽飽圓滾滾的黑皮 -->
-                  <line x1="125" y1="168" x2="122" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <line x1="145" y1="168" x2="148" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="135" cy="145" rx="46" ry="38" fill="#ffffff"/>
-                  <circle cx="162" cy="108" r="14" fill="#1e293b"/>
-                  <path d="M156 106 Q162 100 168 106" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M174 108 L205 114 Q212 117 207 122 L173 116 Z" fill="#1e293b"/>
-                  <!-- 右邊吃飽飽的同伴 -->
-                  <line x1="255" y1="168" x2="252" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <line x1="275" y1="168" x2="278" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="265" cy="148" rx="42" ry="34" fill="#ffffff"/>
-                  <circle cx="242" cy="112" r="13" fill="#1e293b"/>
-                  <path d="M236 110 Q242 104 248 110" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M232 112 L204 118 Q198 121 203 126 L233 120 Z" fill="#1e293b"/>
-                  <!-- 閃亮星星與愛心 -->
-                  <text x="115" y="75" font-size="26">✨</text>
-                  <text x="260" y="75" font-size="26">✨</text>
-                  <text x="184" y="68" font-size="30">💛</text>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">過了一會兒，大家都吃得好飽！</p>
-            </div>
-          </div>
-
-          <!-- 底部閱讀完成鼓勵按鈕 -->
-          <div class="text-center pt-2">
-            <button onclick="speakText('太棒了！你讀完第二段課文漫畫，獲得一顆星星！', true)" class="yellow-action-btn px-8 py-4 text-xl sm:text-2xl font-black cursor-pointer">
-              ⭐ 我讀完了！（獲得星星）
-            </button>
-          </div>
-        </div>
-
-        <!-- 第三段內容區塊 -->
-        <div id="comic-para-3" class="hidden space-y-5">
-          <!-- 課文朗讀大卡片 -->
-          <div class="zone-card p-5 sm:p-6 bg-amber-50/95 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <span class="px-4 py-1.5 rounded-full bg-purple-600 text-white font-black text-base">第三段課文</span>
-              <button onclick="speakText(paragraphThreeText, false)" class="yellow-action-btn px-5 py-2.5 font-black text-base sm:text-lg flex items-center gap-2 cursor-pointer">
-                🔊 朗讀第三段
-              </button>
-            </div>
-            <p class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed tracking-wide">
-              這時黑皮看到身上的大衣有沙子，著急的說：「我要快點把衣服洗乾淨。」他站在水中，用力的拍動翅膀，想洗去身上的沙子，同伴也熱心的幫忙。
-            </p>
-          </div>
-
-          <!-- 第三段四格漫畫分鏡卡片 -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 1 格：大衣有沙子</span>
-                <button onclick="speakText('這時黑皮看到身上的大衣有沙子', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-amber-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="160" fill="#bae6fd"/>
-                  <rect y="160" width="400" height="90" fill="#fde68a"/>
-                  <!-- 黑皮低頭看白衣服上的沙子 -->
-                  <line x1="185" y1="168" x2="180" y2="210" stroke="#1e293b" stroke-width="5"/>
-                  <line x1="210" y1="168" x2="215" y2="210" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="195" cy="142" rx="48" ry="32" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-                  <!-- 衣服上的沙子斑點 -->
-                  <circle cx="175" cy="138" r="4" fill="#d97706"/>
-                  <circle cx="188" cy="152" r="5" fill="#b45309"/>
-                  <circle cx="204" cy="144" r="4" fill="#d97706"/>
-                  <circle cx="215" cy="156" r="3.5" fill="#92400e"/>
-                  <circle cx="164" cy="148" r="3" fill="#b45309"/>
-                  <!-- 黑皮頭往下看 -->
-                  <path d="M225 130 Q250 105 245 85" stroke="#ffffff" stroke-width="20" stroke-linecap="round" fill="none"/>
-                  <circle cx="242" cy="84" r="15" fill="#1e293b"/>
-                  <circle cx="238" cy="86" r="3.5" fill="#ffffff"/>
-                  <path d="M232 90 L198 112 Q192 118 200 122 L238 98 Z" fill="#1e293b"/>
-                  <!-- 驚訝符號 -->
-                  <text x="275" y="78" font-size="36" font-weight="900" fill="#ea580c">！</text>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">這時黑皮看到身上的大衣有沙子</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 2 格：著急的說</span>
-                <button onclick="speakText('著急的說：「我要快點把衣服洗乾淨。」', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-rose-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="250" fill="#ffe4e6"/>
-                  <!-- 黑皮特寫著急流汗 -->
-                  <path d="M90 220 Q115 160 155 155 Q195 160 220 220 Z" fill="#ffffff"/>
-                  <circle cx="155" cy="118" r="36" fill="#1e293b"/>
-                  <circle cx="142" cy="112" r="8" fill="#ffffff"/>
-                  <circle cx="142" cy="112" r="4" fill="#0f172a"/>
-                  <circle cx="168" cy="112" r="8" fill="#ffffff"/>
-                  <circle cx="168" cy="112" r="4" fill="#0f172a"/>
-                  <!-- 著急汗滴 -->
-                  <path d="M198 78 Q210 98 198 106 Q186 98 198 78 Z" fill="#38bdf8"/>
-                  <path d="M214 106 Q222 120 214 126 Q206 120 214 106 Z" fill="#38bdf8"/>
-                  <path d="M150 132 L120 156 Q114 164 126 168 L162 142 Z" fill="#1e293b"/>
-                  <!-- 對話框 -->
-                  <rect x="215" y="40" width="165" height="68" rx="18" fill="#ffffff" stroke="#e11d48" stroke-width="3"/>
-                  <text x="297" y="68" text-anchor="middle" font-size="16" font-weight="900" fill="#9f1239">我要快點把衣服</text>
-                  <text x="297" y="92" text-anchor="middle" font-size="18" font-weight="900" fill="#e11d48">洗乾淨！</text>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">著急的說：「我要快點把衣服洗乾淨。」</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 3 格：用力拍動翅膀</span>
-                <button onclick="speakText('他站在水中，用力的拍動翅膀，想洗去身上的沙子', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-sky-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="150" fill="#bae6fd"/>
-                  <rect y="150" width="400" height="100" fill="#38bdf8"/>
-                  <!-- 動態水花 -->
-                  <path d="M90 155 Q110 115 135 150 M265 155 Q290 115 310 150" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
-                  <circle cx="102" cy="112" r="7" fill="#ffffff"/>
-                  <circle cx="298" cy="108" r="7" fill="#ffffff"/>
-                  <circle cx="80" cy="135" r="5" fill="#e0f2fe"/>
-                  <circle cx="322" cy="132" r="5" fill="#e0f2fe"/>
-                  <!-- 黑皮站水中用力拍翅 -->
-                  <line x1="185" y1="158" x2="180" y2="205" stroke="#1e293b" stroke-width="6"/>
-                  <line x1="215" y1="158" x2="220" y2="205" stroke="#1e293b" stroke-width="6"/>
-                  <path d="M165 128 Q115 65 88 98 Q125 135 170 142 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-                  <path d="M235 128 Q285 65 312 98 Q275 135 230 142 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
-                  <ellipse cx="200" cy="135" rx="34" ry="26" fill="#ffffff"/>
-                  <circle cx="200" cy="82" r="15" fill="#1e293b"/>
-                  <circle cx="200" cy="79" r="3.5" fill="#ffffff"/>
-                  <path d="M210 82 L248 92 Q254 96 248 101 L208 92 Z" fill="#1e293b"/>
-                  <ellipse cx="200" cy="208" rx="75" ry="12" fill="none" stroke="#e0f2fe" stroke-width="4"/>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">他站在水中，用力的拍動翅膀，想洗去身上的沙子</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 4 格：同伴熱心幫忙</span>
-                <button onclick="speakText('同伴也熱心的幫忙。', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-emerald-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="150" fill="#bae6fd"/>
-                  <rect y="150" width="400" height="100" fill="#38bdf8"/>
-                  <!-- 左邊同伴幫忙潑水 -->
-                  <line x1="115" y1="160" x2="115" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="120" cy="138" rx="36" ry="24" fill="#ffffff"/>
-                  <circle cx="145" cy="96" r="13" fill="#1e293b"/>
-                  <path d="M156 96 L186 105 Q190 109 184 112 L154 104 Z" fill="#1e293b"/>
-                  <!-- 中間黑皮洗得亮晶晶 -->
-                  <line x1="205" y1="160" x2="205" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="205" cy="138" rx="38" ry="26" fill="#ffffff"/>
-                  <circle cx="205" cy="92" r="14" fill="#1e293b"/>
-                  <path d="M199 90 Q205 84 211 90" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
-                  <!-- 右邊同伴也來幫忙 -->
-                  <line x1="290" y1="160" x2="290" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="285" cy="138" rx="36" ry="24" fill="#ffffff"/>
-                  <circle cx="260" cy="96" r="13" fill="#1e293b"/>
-                  <path d="M249 96 L220 105 Q216 109 222 112 L252 104 Z" fill="#1e293b"/>
-                  <!-- 亮晶晶與愛心 -->
-                  <text x="190" y="58" font-size="28">✨</text>
-                  <text x="165" y="135" font-size="22">💧</text>
-                  <text x="235" y="135" font-size="22">💧</text>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">同伴也熱心的幫忙。</p>
-            </div>
-          </div>
-
-          <!-- 底部閱讀完成鼓勵按鈕 -->
-          <div class="text-center pt-2">
-            <button onclick="speakText('太棒了！你讀完第三段課文漫畫，獲得一顆星星！', true)" class="yellow-action-btn px-8 py-4 text-xl sm:text-2xl font-black cursor-pointer">
-              ⭐ 我讀完了！（獲得星星）
-            </button>
-          </div>
-        </div>
-
-        <!-- 第四段內容區塊 -->
-        <div id="comic-para-4" class="hidden space-y-5">
-          <!-- 課文朗讀大卡片 -->
-          <div class="zone-card p-5 sm:p-6 bg-amber-50/95 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <span class="px-4 py-1.5 rounded-full bg-purple-600 text-white font-black text-base">第四段課文</span>
-              <button onclick="speakText(paragraphFourText, false)" class="yellow-action-btn px-5 py-2.5 font-black text-base sm:text-lg flex items-center gap-2 cursor-pointer">
-                🔊 朗讀第四段
-              </button>
-            </div>
-            <p class="text-xl sm:text-2xl font-black text-slate-800 leading-relaxed tracking-wide">
-              在冬天的陽光下，黑皮和同伴快樂的生活，河口充滿了歡樂的聲音。等這裡的天氣變得更暖時，他們會再次越過海洋，飛過高山，回到思念的故鄉。
-            </p>
-          </div>
-
-          <!-- 第四段四格漫畫分鏡卡片 -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 1 格：冬天的陽光下</span>
-                <button onclick="speakText('在冬天的陽光下，黑皮和同伴快樂的生活', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-amber-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="155" fill="#fef3c7"/>
-                  <!-- 溫暖大太陽與光芒 -->
-                  <circle cx="200" cy="65" r="38" fill="#fbbf24"/>
-                  <path d="M200 10 L200 22 M130 65 L148 65 M252 65 L270 65 M152 28 L163 38 M248 28 L237 38" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/>
-                  <rect y="150" width="400" height="100" fill="#86efac"/>
-                  <ellipse cx="200" cy="215" rx="185" ry="32" fill="#7dd3fc"/>
-                  <!-- 快樂生活的黑皮與同伴 -->
-                  <line x1="130" y1="168" x2="128" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="135" cy="146" rx="34" ry="22" fill="#ffffff"/>
-                  <circle cx="158" cy="108" r="12" fill="#1e293b"/>
-                  <path d="M168 110 L198 116 Q202 120 196 123 L166 117 Z" fill="#1e293b"/>
-                  <line x1="265" y1="168" x2="268" y2="205" stroke="#1e293b" stroke-width="5"/>
-                  <ellipse cx="260" cy="146" rx="34" ry="22" fill="#ffffff"/>
-                  <circle cx="238" cy="108" r="12" fill="#1e293b"/>
-                  <path d="M228 110 L198 116 Q194 120 200 123 L230 117 Z" fill="#1e293b"/>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">在冬天的陽光下，黑皮和同伴快樂的生活</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 2 格：充滿歡樂的聲音</span>
-                <button onclick="speakText('河口充滿了歡樂的聲音。', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-emerald-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="150" fill="#bae6fd"/>
-                  <rect y="150" width="400" height="100" fill="#38bdf8"/>
-                  <path d="M0 155 Q50 140 100 155 T200 155 T300 155 T400 155" fill="none" stroke="#e0f2fe" stroke-width="5"/>
-                  <!-- 歡唱的三隻黑面琵鷺 -->
-                  <g transform="translate(95,145)">
-                    <ellipse cx="0" cy="0" rx="28" ry="18" fill="#ffffff"/>
-                    <circle cx="15" cy="-32" r="11" fill="#1e293b"/>
-                    <path d="M22 -30 L45 -24 Q48 -20 43 -18 L20 -24 Z" fill="#1e293b"/>
-                  </g>
-                  <g transform="translate(200,132)">
-                    <ellipse cx="0" cy="0" rx="34" ry="22" fill="#ffffff"/>
-                    <circle cx="0" cy="-38" r="13" fill="#1e293b"/>
-                    <path d="M8 -36 L34 -30 Q38 -25 32 -22 L6 -28 Z" fill="#1e293b"/>
-                  </g>
-                  <g transform="translate(305,145)">
-                    <ellipse cx="0" cy="0" rx="28" ry="18" fill="#ffffff"/>
-                    <circle cx="-15" cy="-32" r="11" fill="#1e293b"/>
-                    <path d="M-22 -30 L-45 -24 Q-48 -20 -43 -18 L-20 -24 Z" fill="#1e293b"/>
-                  </g>
-                  <!-- 歡樂音符 -->
-                  <text x="110" y="75" font-size="34">🎵</text>
-                  <text x="200" y="58" font-size="38">🎶</text>
-                  <text x="275" y="75" font-size="34">🎵</text>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">河口充滿了歡樂的聲音。</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 3 格：天氣變得更暖</span>
-                <button onclick="speakText('等這裡的天氣變得更暖時，他們會再次越過海洋', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-sky-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="175" fill="#7dd3fc"/>
-                  <circle cx="80" cy="58" r="32" fill="#fde047"/>
-                  <rect y="175" width="400" height="75" fill="#0284c7"/>
-                  <path d="M0 185 Q40 172 80 185 T160 185 T240 185 T320 185 T400 185" fill="none" stroke="#bae6fd" stroke-width="5"/>
-                  <!-- 飛越大海的黑皮與同伴 -->
-                  <g transform="translate(210,105)">
-                    <path d="M-40 -5 Q-10 -45 25 -10 Q55 -35 80 -5" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-                    <ellipse cx="20" cy="5" rx="34" ry="16" fill="#ffffff"/>
-                    <circle cx="56" cy="0" r="11" fill="#1e293b"/>
-                    <path d="M64 2 L92 6 Q96 10 90 12 L62 8 Z" fill="#1e293b"/>
-                  </g>
-                  <g transform="translate(115,130) scale(0.75)">
-                    <path d="M-40 -5 Q-10 -45 25 -10 Q55 -35 80 -5" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-                    <ellipse cx="20" cy="5" rx="34" ry="16" fill="#ffffff"/>
-                    <circle cx="56" cy="0" r="11" fill="#1e293b"/>
-                  </g>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">等這裡的天氣變得更暖時，他們會再次越過海洋</p>
-            </div>
-
-            <div class="zone-card p-4 space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-black text-purple-800 text-lg">第 4 格：回到思念的故鄉</span>
-                <button onclick="speakText('飛過高山，回到思念的故鄉。', false)" class="btn-3d px-3 py-1 rounded-full bg-amber-100 border-2 border-amber-400 text-amber-900 font-bold text-sm cursor-pointer">🔊 聽</button>
-              </div>
-              <div class="w-full aspect-[16/10] bg-rose-100 rounded-2xl border-4 border-slate-700 overflow-hidden shadow-inner">
-                <svg viewBox="0 0 400 250" class="w-full h-full block">
-                  <rect width="400" height="250" fill="#fed7aa"/>
-                  <circle cx="200" cy="115" r="55" fill="#fde047" opacity="0.7"/>
-                  <!-- 高山群峰 -->
-                  <polygon points="0,250 95,110 190,250" fill="#16a34a"/>
-                  <polygon points="120,250 220,95 320,250" fill="#15803d"/>
-                  <polygon points="240,250 340,120 440,250" fill="#22c55e"/>
-                  <!-- 雪白山頂 -->
-                  <polygon points="220,95 196,132 244,132" fill="#ffffff"/>
-                  <!-- 飛回故鄉的黑皮 -->
-                  <g transform="translate(200,72) scale(0.85)">
-                    <path d="M-40 -5 Q-10 -45 25 -10 Q55 -35 80 -5" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
-                    <ellipse cx="20" cy="5" rx="34" ry="16" fill="#ffffff"/>
-                    <circle cx="56" cy="0" r="11" fill="#1e293b"/>
-                  </g>
-                  <text x="125" y="68" font-size="30">💛</text>
-                  <text x="295" y="78" font-size="28">🏡</text>
-                </svg>
-              </div>
-              <p class="font-bold text-slate-800 text-lg leading-relaxed">飛過高山，回到思念的故鄉。</p>
-            </div>
-          </div>
-
-          <!-- 底部閱讀完成鼓勵按鈕 -->
-          <div class="text-center pt-2">
-            <button onclick="speakText('太棒了！你讀完第四段課文漫畫，獲得一顆星星！', true)" class="yellow-action-btn px-8 py-4 text-xl sm:text-2xl font-black cursor-pointer">
+            <button id="comicFinishBtn" onclick="finishCurrentParagraph()" class="yellow-action-btn px-8 py-4 text-xl sm:text-2xl font-black cursor-pointer">
               ⭐ 我讀完了！（獲得星星）
             </button>
           </div>
@@ -911,12 +443,12 @@
         </div>
 
         <div class="zone-card p-5 space-y-4">
-          <h3 class="text-xl font-black text-sky-800">✈️ 「飛」字生活詞語</h3>
+          <h3 class="text-lg sm:text-xl font-black text-orange-700">✈️ 「飛」的生活詞語</h3>
           <div id="flyWordsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
         </div>
 
         <div class="zone-card p-5 space-y-4">
-          <h3 class="text-xl font-black text-amber-900">📚 更多生活詞語</h3>
+          <h3 class="text-lg sm:text-xl font-black text-sky-700">🌟 更多課文與生活詞語</h3>
           <div id="otherWordsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
         </div>
       </section>
@@ -932,27 +464,26 @@
           </div>
         </div>
 
-        <div class="zone-card p-5 sm:p-6">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="bg-sky-50 border-3 border-sky-300 rounded-2xl p-5 space-y-4">
-              <h3 class="text-xl font-black text-sky-900">📺 第十一課動畫影片與故事劇場</h3>
-              <p class="text-slate-700 font-bold text-base leading-relaxed">
-                一起觀看《遠方來的黑皮》課文動畫，認識黑面琵鷺的遷徙旅程與溫暖的河口故事。
-              </p>
-              <button onclick="speakText('一起來欣賞遠方來的黑皮故事動畫吧！', true)" class="yellow-action-btn px-5 py-2.5 font-black text-base cursor-pointer">
-                🔊 聽故事介紹（獲得星星）
-              </button>
-            </div>
-            <!-- 黑面琵鷺生態小知識 -->
-            <div class="bg-amber-50 border-3 border-amber-300 rounded-2xl p-5 space-y-4">
-              <h3 class="text-xl font-black text-amber-900">🦆 黑面琵鷺生態小知識</h3>
-              <p class="text-slate-700 font-bold text-base leading-relaxed">
-                黑面琵鷺有黑黑扁扁像湯匙的大嘴巴，每年冬天會從寒冷的北方飛到台灣溫暖的河口濕地過冬，在水裡左右擺動嘴巴找魚吃。
-              </p>
-              <button onclick="speakText('黑面琵鷺有黑黑扁扁像湯匙的大嘴巴，每年冬天會從寒冷的北方飛到台灣溫暖的河口濕地過冬，在水裡左右擺動嘴巴找魚吃。', true)" class="yellow-action-btn px-5 py-2.5 font-black text-base cursor-pointer">
-                🔊 聽小知識（獲得星星）
-              </button>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="zone-card p-6 space-y-4">
+            <h3 class="text-xl font-black text-green-800">🦆 黑面琵鷺生態小知識</h3>
+            <ul class="space-y-3 text-lg font-bold text-slate-700 leading-relaxed">
+              <li>• 黑面琵鷺穿著「白色大衣」，臉上有「黑色面具」。</li>
+              <li>• 牠的嘴巴長長的、扁扁的，像一根大湯匙，會在水裡左右掃動找魚吃。</li>
+              <li>• 每年冬天，黑面琵鷺會從寒冷的北方飛到溫暖的台灣河口過冬。</li>
+            </ul>
+            <button onclick="speakText('黑面琵鷺穿著白色大衣，臉上有黑色面具。牠的嘴巴扁扁的，像湯匙一樣會在水裡找魚吃。每年冬天會從北方飛到溫暖的台灣河口過冬。', true)" class="yellow-action-btn px-5 py-3 font-black text-base cursor-pointer">
+              🔊 聽生態小知識
+            </button>
+          </div>
+          <div class="zone-card p-6 space-y-4">
+            <h3 class="text-xl font-black text-sky-800">📺 課文動畫與故事劇場</h3>
+            <p class="text-lg font-bold text-slate-700 leading-relaxed">
+              點選下方按鈕，可以回到課文漫畫區一格一格聽完整個《遠方來的黑皮》故事，也可以搭配班級播放黑面琵鷺紀錄短片！
+            </p>
+            <button onclick="switchView('comic')" class="yellow-action-btn px-5 py-3 font-black text-base cursor-pointer">
+              📖 前往《遠方來的黑皮》漫畫
+            </button>
           </div>
         </div>
       </section>
@@ -966,42 +497,46 @@
             </button>
             <h2 class="text-xl sm:text-2xl font-black text-sky-800">🎮 5. 複習遊戲</h2>
           </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openGame('listen')" class="btn-3d px-4 py-2 rounded-xl bg-sky-100 border-2 border-sky-400 font-black text-sky-900 cursor-pointer">🔊 聽音選詞</button>
+            <button onclick="openGame('taiko')" class="btn-3d px-4 py-2 rounded-xl bg-rose-100 border-2 border-rose-400 font-black text-rose-900 cursor-pointer">🥁 太鼓達人</button>
+            <button onclick="openGame('puzzle')" class="btn-3d px-4 py-2 rounded-xl bg-purple-100 border-2 border-purple-400 font-black text-purple-900 cursor-pointer">🧩 圖片拼拼樂</button>
+            <button onclick="openGame('plane')" class="btn-3d px-4 py-2 rounded-xl bg-amber-100 border-2 border-amber-400 font-black text-amber-900 cursor-pointer">✈️ 飛機噴射雲</button>
+          </div>
         </div>
 
-        <div id="game-listen" class="hidden zone-card p-6 text-center space-y-5">
-          <h3 class="text-2xl font-black text-sky-900">🔊 聽音選詞</h3>
+        <!-- 遊戲一：聽音選詞 -->
+        <div id="game-listen" class="zone-card p-6 sm:p-8 text-center space-y-6">
+          <h3 class="text-2xl font-black text-sky-800">🔊 聽音選詞</h3>
           <button onclick="playListenQuestion()" class="yellow-action-btn px-8 py-4 text-xl font-black cursor-pointer">
-            🔊 聽題目
+            🔊 播放題目發音
           </button>
           <div id="listenOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto"></div>
-          <p id="listenFeedback" class="text-2xl font-black min-h-[2rem]"></p>
+          <p id="listenFeedback" class="text-xl font-black min-h-[32px]"></p>
         </div>
 
-        <div id="game-taiko" class="hidden zone-card p-6 text-center space-y-5">
-          <h3 class="text-2xl font-black text-rose-800">🥁 太鼓達人</h3>
-          <div id="taikoCard" class="inline-block bg-amber-50 border-4 border-rose-500 rounded-3xl px-10 py-6 text-5xl font-black text-rose-900 shadow-inner">飛機</div>
-          <div>
-            <button onclick="hitTaikoDrum()" class="drum-hit-ring btn-3d w-36 h-36 rounded-full bg-rose-500 border-8 border-amber-300 text-white text-3xl font-black shadow-xl cursor-pointer">
-              咚！
-            </button>
-          </div>
+        <!-- 遊戲二：太鼓達人 -->
+        <div id="game-taiko" class="hidden zone-card p-6 sm:p-8 text-center space-y-6">
+          <h3 class="text-2xl font-black text-rose-700">🥁 太鼓達人</h3>
+          <div id="taikoCard" class="text-5xl font-black text-amber-950 bg-amber-50 border-4 border-amber-400 rounded-3xl py-8 max-w-md mx-auto">飛機</div>
+          <button onclick="hitTaikoDrum()" class="drum-hit-ring btn-3d w-40 h-40 rounded-full bg-gradient-to-b from-red-500 to-rose-700 border-8 border-amber-300 text-white text-3xl font-black shadow-xl cursor-pointer">
+            咚！
+          </button>
           <p id="taikoStatus" class="text-xl font-black text-slate-700">已連敲：0 下</p>
         </div>
 
-        <div id="game-puzzle" class="hidden zone-card p-6 text-center space-y-4">
-          <h3 class="text-2xl font-black text-purple-900">🧩 圖片拼拼樂</h3>
-          <p class="text-lg font-bold text-slate-700">請搭配課文漫畫第一段～第四段，一起排排看黑皮的故事順序！</p>
-          <button onclick="switchView('comic')" class="yellow-action-btn px-6 py-3 font-black text-lg cursor-pointer">
-            📖 前往課文漫畫看圖
-          </button>
+        <!-- 遊戲三：圖片拼拼樂 -->
+        <div id="game-puzzle" class="hidden zone-card p-6 sm:p-8 text-center space-y-5">
+          <h3 class="text-2xl font-black text-purple-800">🧩 圖片拼拼樂</h3>
+          <p class="text-lg font-bold text-slate-700">請前往「1. 課文漫畫」看圖說故事，複習黑皮的旅程吧！</p>
+          <button onclick="switchView('comic')" class="yellow-action-btn px-6 py-3 font-black text-lg cursor-pointer">📖 前往課文漫畫</button>
         </div>
 
-        <div id="game-plane" class="hidden zone-card p-6 text-center space-y-4">
-          <h3 class="text-2xl font-black text-sky-900">✈️ 飛機噴射雲</h3>
-          <p class="text-lg font-bold text-slate-700">點擊「飛」字詞語卡片，和黑皮一起飛向天空！</p>
-          <button onclick="switchView('words')" class="yellow-action-btn px-6 py-3 font-black text-lg cursor-pointer">
-            🖼️ 前往詞語練習
-          </button>
+        <!-- 遊戲四：飛機噴射雲 -->
+        <div id="game-plane" class="hidden zone-card p-6 sm:p-8 text-center space-y-5">
+          <h3 class="text-2xl font-black text-amber-800">✈️ 飛機噴射雲</h3>
+          <p class="text-lg font-bold text-slate-700">跟著黑皮一起念「飛過高山，越過海洋」獲得星星！</p>
+          <button onclick="speakText('飛過高山，越過海洋！', true)" class="yellow-action-btn px-6 py-3 font-black text-lg cursor-pointer">✈️ 我念好了！領取星星</button>
         </div>
       </section>
 
@@ -1009,143 +544,437 @@
   </div>
 
   <script>
-    let soundEnabled = true;
-    let stars = 0;
+    // ==================== 全域狀態與基礎工具函式 ====================
+    let soundOn = true;
+    let starCount = 0;
+    let currentParagraph = 1;
     let currentPanel = 0;
     let isGridMode = false;
     let activeChar = '衣';
-    let currentListenTarget = '飛機';
+    let currentListenTarget = '';
     let taikoHits = 0;
 
-    // 第一段完整課文（無注音）
-    const paragraphOneText = "黑皮穿著白色的大衣，戴著黑色的面具，飛起來就像美麗的舞者。他和同伴們飛過高山，越過海洋，從寒冷的北方，來到溫暖的河口。";
-
-    // 第二段完整課文（無注音）
-    const paragraphTwoText = "這是黑皮第一次飛往南方，他好奇的東看西看，說：「這裡真的有好多魚呢！」聽到黑皮的話，同伴們忙著從空中飛下來，把黑黑扁扁的大嘴伸進水中找魚吃。過了一會兒，大家都吃得好飽！";
-
-    // 第三段完整課文（無注音）
-    const paragraphThreeText = "這時黑皮看到身上的大衣有沙子，著急的說：「我要快點把衣服洗乾淨。」他站在水中，用力的拍動翅膀，想洗去身上的沙子，同伴也熱心的幫忙。";
-
-    // 第四段完整課文（無注音）
-    const paragraphFourText = "在冬天的陽光下，黑皮和同伴快樂的生活，河口充滿了歡樂的聲音。等這裡的天氣變得更暖時，他們會再次越過海洋，飛過高山，回到思念的故鄉。";
-
-    // 第一段四格漫畫資料
-    const comicPanels = [
-      {
-        title: "第 1 格：白大衣與黑面具",
-        text: "黑皮穿著白色的大衣，戴著黑色的面具",
-        img: "Gemini_Generated_Image_08344ed766904c39.jpeg",
-        badge: ""
-      },
-      {
-        title: "第 2 格：像美麗的舞者飛翔",
-        text: "飛起來就像美麗的舞者",
-        img: "Gemini_Generated_Image_7db618d1658186f1.jpeg",
-        badge: "就像美麗的舞者（黑皮飛翔 ⇄ 芭蕾舞者）"
-      },
-      {
-        title: "第 3 格：飛過高山越過海洋",
-        text: "他和同伴們飛過高山，越過海洋",
-        img: "Gemini_Generated_Image_08344ed766904c39-2.jpeg",
-        badge: ""
-      },
-      {
-        title: "第 4 格：從北方到溫暖河口",
-        text: "從寒冷的北方，來到溫暖的河口",
-        img: "Gemini_Generated_Image_08344ed766904c39-3.jpeg",
-        badge: ""
-      }
+    const charList = [
+      { char: '衣', words: '大衣、雨衣、衣服' },
+      { char: '面', words: '面具、面紙、桌面' },
+      { char: '皮', words: '黑皮、橡皮擦、皮球' },
+      { char: '海', words: '海洋、海邊、海水' },
+      { char: '魚', words: '小魚、金魚、魚池' },
+      { char: '光', words: '陽光、亮光、燈光' },
+      { char: '飛', words: '飛機、飛盤、飛翔' },
+      { char: '口', words: '河口、門口、口水' },
+      { char: '山', words: '高山、山坡、爬山' }
     ];
 
-    // 產生圓角滿版插畫 HTML（含友善 onerror 檔名備援提示）
+    const flyWords = ['飛機', '飛盤', '飛鏢', '飛鼠', '飛快', '紙飛機', '飛過', '飛往'];
+    const otherWords = [
+      '大衣', '白色', '面具', '黑色', '舞者', '同伴', '高山', '海洋', '北方', '河口',
+      '好奇', '大嘴', '沙子', '著急', '乾淨', '翅膀', '熱心', '幫忙', '陽光', '歡樂',
+      '聲音', '溫暖', '思念', '故鄉', '衣服', '橡皮擦'
+    ];
+
+    const paragraphTexts = {
+      1: '黑皮穿著白色的大衣，戴著黑色的面具，飛起來就像美麗的舞者。他和同伴們飛過高山，越過海洋，從寒冷的北方，來到溫暖的河口。',
+      2: '這是黑皮第一次飛往南方，他好奇的東看西看，說：「這裡真的有好多魚呢！」聽到黑皮的話，同伴們忙著從空中飛下來，把黑黑扁扁的大嘴伸進水中找魚吃。過了一會兒，大家都吃得好飽！',
+      3: '這時黑皮看到身上的大衣有沙子，著急的說：「我要快點把衣服洗乾淨。」他站在水中，用力的拍動翅膀，想洗去身上的沙子，同伴也熱心的幫忙。',
+      4: '在冬天的陽光下，黑皮和同伴快樂的生活，河口充滿了歡樂的聲音。等這裡的天氣變得更暖時，他們會再次越過海洋，飛過高山，回到思念的故鄉。'
+    };
+    const paragraphOneText = paragraphTexts[1];
+
+    function switchView(viewId) {
+      ['home', 'comic', 'chars', 'words', 'review', 'game'].forEach(id => {
+        const el = document.getElementById('view-' + id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
+      });
+      if (viewId === 'chars') setTimeout(resizeTraceCanvas, 60);
+      if (viewId === 'comic') renderComic();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundIcon').textContent = soundOn ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundOn ? '聲音：開' : '聲音：關';
+    }
+
+    function addStar() {
+      starCount++;
+      const countEl = document.getElementById('starCount');
+      const badgeEl = document.getElementById('starBadge');
+      if (countEl) countEl.textContent = starCount;
+      if (badgeEl) {
+        badgeEl.classList.remove('star-pop');
+        void badgeEl.offsetWidth;
+        badgeEl.classList.add('star-pop');
+      }
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = text;
+      toast.classList.remove('hidden');
+      toast.classList.remove('toast-animate');
+      void toast.offsetWidth;
+      toast.classList.add('toast-animate');
+    }
+
+    function speakText(text, awardStar = false) {
+      if (awardStar) addStar();
+      showToast(text);
+      if (!soundOn || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'zh-TW';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // 忽略瀏覽器語音播放限制錯誤
+      }
+    }
+
+    // 全部四段（每段 4 格）漫畫資料，統一使用單格呈現與總覽切換（內建繪本風插畫，無需額外放圖檔）
+    const allComicPanels = {
+      1: [
+        {
+          title: "第 1 格：白大衣與黑面具",
+          text: "黑皮穿著白色的大衣，戴著黑色的面具",
+          scene: "p1_1",
+          badge: ""
+        },
+        {
+          title: "第 2 格：像美麗的舞者飛翔",
+          text: "飛起來就像美麗的舞者",
+          scene: "p1_2",
+          badge: "就像美麗的舞者（黑皮飛翔 ⇄ 芭蕾舞者）"
+        },
+        {
+          title: "第 3 格：飛過高山越過海洋",
+          text: "他和同伴們飛過高山，越過海洋",
+          scene: "p1_3",
+          badge: ""
+        },
+        {
+          title: "第 4 格：從北方到溫暖河口",
+          text: "從寒冷的北方，來到溫暖的河口",
+          scene: "p1_4",
+          badge: ""
+        }
+      ],
+      2: [
+        {
+          title: "第 1 格：好奇的東看西看",
+          text: "這是黑皮第一次飛往南方，他好奇的東看西看",
+          scene: "p2_1",
+          badge: ""
+        },
+        {
+          title: "第 2 格：好多魚呢！",
+          text: "說：「這裡真的有好多魚呢！」",
+          scene: "p2_2",
+          badge: ""
+        },
+        {
+          title: "第 3 格：伸進水中找魚吃",
+          text: "聽到黑皮的話，同伴們忙著從空中飛下來，把黑黑扁扁的大嘴伸進水中找魚吃。",
+          scene: "p2_3",
+          badge: ""
+        },
+        {
+          title: "第 4 格：吃得好飽！",
+          text: "過了一會兒，大家都吃得好飽！",
+          scene: "p2_4",
+          badge: ""
+        }
+      ],
+      3: [
+        {
+          title: "第 1 格：大衣有沙子",
+          text: "這時黑皮看到身上的大衣有沙子",
+          scene: "p3_1",
+          badge: ""
+        },
+        {
+          title: "第 2 格：著急的說",
+          text: "著急的說：「我要快點把衣服洗乾淨。」",
+          scene: "p3_2",
+          badge: ""
+        },
+        {
+          title: "第 3 格：用力拍動翅膀",
+          text: "他站在水中，用力的拍動翅膀，想洗去身上的沙子",
+          scene: "p3_3",
+          badge: ""
+        },
+        {
+          title: "第 4 格：同伴熱心幫忙",
+          text: "同伴也熱心的幫忙。",
+          scene: "p3_4",
+          badge: ""
+        }
+      ],
+      4: [
+        {
+          title: "第 1 格：冬天的陽光下",
+          text: "在冬天的陽光下，黑皮和同伴快樂的生活",
+          scene: "p4_1",
+          badge: ""
+        },
+        {
+          title: "第 2 格：充滿歡樂的聲音",
+          text: "河口充滿了歡樂的聲音。",
+          scene: "p4_2",
+          badge: ""
+        },
+        {
+          title: "第 3 格：天氣變得更暖",
+          text: "等這裡的天氣變得更暖時，他們會再次越過海洋",
+          scene: "p4_3",
+          badge: ""
+        },
+        {
+          title: "第 4 格：回到思念的故鄉",
+          text: "飛過高山，回到思念的故鄉。",
+          scene: "p4_4",
+          badge: ""
+        }
+      ]
+    };
+
+    // 繪製內建可愛水彩風黑面琵鷺（黑皮）與情境 SVG 插畫
+    function drawBlackFaceBird(x, y, scale = 1, flip = false, opts = {}) {
+      const f = flip ? -1 : 1;
+      const wingUp = opts.wingUp ? -18 : 0;
+      const headTilt = opts.headTilt || 0;
+      const dirty = opts.dirty || false;
+      const happy = opts.happy || false;
+      const splash = opts.splash || false;
+      return `
+        <g transform="translate(${x}, ${y}) scale(${f * scale}, ${scale})">
+          ${splash ? `
+            <g fill="#e0f2fe" stroke="#38bdf8" stroke-width="2">
+              <circle cx="-48" cy="24" r="7" /><circle cx="-58" cy="10" r="5" />
+              <circle cx="48" cy="22" r="8" /><circle cx="60" cy="6" r="5" />
+              <path d="M-40 36 Q0 22 40 36" fill="none" stroke="#38bdf8" stroke-width="4" />
+            </g>
+          ` : ''}
+          <!-- 腳 -->
+          <path d="M-10 30 L-16 68 M-16 68 L-28 70 M-16 68 L-10 72" stroke="#1e293b" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M12 30 L18 68 M18 68 L8 72 M18 68 L28 70" stroke="#1e293b" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <!-- 左翅 -->
+          <path d="M-18 -8 Q-68 ${-35 + wingUp} -84 ${10 + wingUp} Q-46 18 -14 14 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+          <!-- 身體 -->
+          <ellipse cx="0" cy="6" rx="38" ry="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+          <!-- 右翅 -->
+          <path d="M10 -10 Q58 ${-40 + wingUp} 78 ${6 + wingUp} Q42 18 10 14 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+          ${dirty ? `
+            <g fill="#d97706" opacity="0.8">
+              <circle cx="-8" cy="4" r="4" /><circle cx="6" cy="12" r="3.5" />
+              <circle cx="14" cy="2" r="3" /><circle cx="-18" cy="12" r="2.8" />
+            </g>
+          ` : ''}
+          <!-- 脖子與頭 -->
+          <g transform="rotate(${headTilt} 24 -12)">
+            <path d="M18 -10 Q30 -36 28 -52" stroke="#ffffff" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <path d="M18 -10 Q30 -36 28 -52" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.4"/>
+            <circle cx="30" cy="-54" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+            <!-- 黑色面具 -->
+            <ellipse cx="36" cy="-54" rx="11" ry="12" fill="#1e293b"/>
+            <!-- 眼睛 -->
+            ${happy
+              ? `<path d="M35 -56 Q39 -60 43 -56" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`
+              : `<circle cx="38" cy="-56" r="3.2" fill="#ffffff"/><circle cx="39" cy="-56" r="1.6" fill="#0f172a"/>`
+            }
+            <!-- 湯匙大嘴 -->
+            <path d="M44 -56 L86 -48 Q98 -44 92 -36 Q84 -32 76 -38 L44 -46 Z" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+          </g>
+        </g>
+      `;
+    }
+
+    function getSceneSvg(scene) {
+      const skyBg = (top = '#7dd3fc', bot = '#e0f2fe') => `
+        <defs>
+          <linearGradient id="sky-${scene}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${top}"/>
+            <stop offset="100%" stop-color="${bot}"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#sky-${scene})"/>
+        <circle cx="540" cy="70" r="38" fill="#fef08a" opacity="0.9"/>
+        <g fill="#ffffff" opacity="0.88">
+          <ellipse cx="120" cy="80" rx="52" ry="22"/><ellipse cx="156" cy="70" rx="34" ry="18"/>
+          <ellipse cx="390" cy="65" rx="48" ry="18"/><ellipse cx="420" cy="58" rx="30" ry="15"/>
+        </g>
+      `;
+
+      const riverGround = `
+        <path d="M0 265 Q180 245 360 270 T640 255 L640 400 L0 400 Z" fill="#86efac"/>
+        <path d="M0 295 Q200 280 420 305 T640 295 L640 400 L0 400 Z" fill="#38bdf8" opacity="0.85"/>
+        <path d="M40 340 Q120 330 200 340 M360 360 Q450 350 540 360" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" fill="none"/>
+      `;
+
+      switch (scene) {
+        case 'p1_1':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">${skyBg()}${riverGround}${drawBlackFaceBird(310, 225, 1.35, false, { wingUp: true })}</svg>`;
+        case 'p1_2':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg()}
+            <path d="M0 320 Q160 280 340 330 L340 400 L0 400 Z" fill="#86efac"/>
+            ${drawBlackFaceBird(165, 195, 1.15, false, { wingUp: true, happy: true })}
+            <!-- 虛線箭頭與蝴蝶結 -->
+            <path d="M270 190 Q310 175 335 190" stroke="#92400e" stroke-width="3" stroke-dasharray="8 6" fill="none"/>
+            <!-- 右側芭蕾舞者對照框 -->
+            <rect x="355" y="40" width="245" height="320" rx="22" fill="#fef3c7" stroke="#ffffff" stroke-width="8"/>
+            <ellipse cx="478" cy="315" rx="75" ry="18" fill="#fcd34d" opacity="0.5"/>
+            <g transform="translate(478, 190)">
+              <circle cx="0" cy="-76" r="24" fill="#fed7aa"/>
+              <path d="M-24 -80 Q0 -114 24 -80 Q0 -92 -24 -80 Z" fill="#78350f"/>
+              <circle cx="0" cy="-102" r="10" fill="#78350f"/>
+              <circle cx="-8" cy="-76" r="2.5" fill="#1e293b"/><circle cx="8" cy="-76" r="2.5" fill="#1e293b"/>
+              <path d="M-6 -65 Q0 -60 6 -65" stroke="#be123c" stroke-width="2.5" fill="none"/>
+              <path d="M-16 -48 L16 -48 L48 18 L-48 18 Z" fill="#ffffff" stroke="#fbcfe8" stroke-width="3"/>
+              <path d="M-18 -40 L-62 -76 M18 -40 L62 -24" stroke="#fed7aa" stroke-width="10" stroke-linecap="round"/>
+              <path d="M-10 18 L-10 92 M12 18 L60 44" stroke="#fed7aa" stroke-width="11" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+        case 'p1_3':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#38bdf8', '#bae6fd')}
+            <polygon points="0,330 130,190 270,330" fill="#4ade80"/>
+            <polygon points="150,330 300,165 440,330" fill="#22c55e"/>
+            <rect x="0" y="315" width="640" height="85" fill="#0284c7"/>
+            <path d="M40 350 Q120 335 200 350 M380 355 Q470 340 560 355" stroke="#bae6fd" stroke-width="5" fill="none" stroke-linecap="round"/>
+            ${drawBlackFaceBird(210, 145, 0.95, false, { wingUp: true })}
+            ${drawBlackFaceBird(390, 110, 0.65, false, { wingUp: true })}
+            ${drawBlackFaceBird(490, 175, 0.72, false, { wingUp: true })}
+          </svg>`;
+        case 'p1_4':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#93c5fd', '#fef9c3')}
+            ${riverGround}
+            ${drawBlackFaceBird(220, 165, 1.05, false, { wingUp: true, happy: true })}
+            ${drawBlackFaceBird(440, 225, 0.75, true, { happy: true })}
+            ${drawBlackFaceBird(530, 245, 0.6, true, {})}
+          </svg>`;
+        case 'p2_1':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg()}
+            ${riverGround}
+            ${drawBlackFaceBird(300, 220, 1.3, false, { headTilt: -14 })}
+            <text x="415" y="120" font-size="44" font-weight="900" fill="#f59e0b">？</text>
+          </svg>`;
+        case 'p2_2':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg()}
+            ${riverGround}
+            ${drawBlackFaceBird(220, 200, 1.15, false, { headTilt: 18, happy: true })}
+            <!-- 水中好多魚 -->
+            <g fill="#fb923c" stroke="#c2410c" stroke-width="2">
+              <ellipse cx="420" cy="335" rx="22" ry="11"/><polygon points="440,335 456,324 456,346"/>
+              <ellipse cx="500" cy="355" rx="18" ry="9"/><polygon points="516,355 530,346 530,364"/>
+              <ellipse cx="360" cy="365" rx="16" ry="8"/><polygon points="374,365 386,357 386,373"/>
+            </g>
+          </svg>`;
+        case 'p2_3':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg()}
+            ${riverGround}
+            ${drawBlackFaceBird(190, 215, 0.95, false, { headTilt: 32 })}
+            ${drawBlackFaceBird(420, 215, 0.95, true, { headTilt: 32 })}
+            <ellipse cx="310" cy="340" rx="20" ry="10" fill="#fb923c"/>
+          </svg>`;
+        case 'p2_4':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#93c5fd', '#fef08a')}
+            ${riverGround}
+            ${drawBlackFaceBird(210, 225, 1.1, false, { happy: true })}
+            ${drawBlackFaceBird(440, 225, 1.0, true, { happy: true })}
+            <text x="295" y="135" font-size="38" fill="#f43f5e">❤️</text>
+          </svg>`;
+        case 'p3_1':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg()}
+            <path d="M0 265 Q240 245 640 275 L640 400 L0 400 Z" fill="#fde68a"/>
+            <path d="M0 330 Q260 315 640 340 L640 400 L0 400 Z" fill="#38bdf8"/>
+            ${drawBlackFaceBird(310, 220, 1.3, false, { dirty: true, headTilt: 14 })}
+          </svg>`;
+        case 'p3_2':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#bae6fd', '#fef3c7')}
+            <path d="M0 275 L640 275 L640 400 L0 400 Z" fill="#fde68a"/>
+            ${drawBlackFaceBird(310, 215, 1.35, false, { dirty: true, wingUp: true })}
+            <text x="150" y="120" font-size="42" font-weight="900" fill="#ea580c">！</text>
+          </svg>`;
+        case 'p3_3':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg()}
+            ${riverGround}
+            ${drawBlackFaceBird(320, 220, 1.3, false, { wingUp: true, splash: true })}
+          </svg>`;
+        case 'p3_4':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#7dd3fc', '#fef9c3')}
+            ${riverGround}
+            ${drawBlackFaceBird(320, 220, 1.15, false, { happy: true, splash: true })}
+            ${drawBlackFaceBird(145, 225, 0.85, false, { happy: true })}
+            ${drawBlackFaceBird(500, 225, 0.85, true, { happy: true })}
+          </svg>`;
+        case 'p4_1':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#7dd3fc', '#fef08a')}
+            ${riverGround}
+            ${drawBlackFaceBird(220, 225, 1.05, false, { happy: true })}
+            ${drawBlackFaceBird(420, 225, 1.05, true, { happy: true })}
+          </svg>`;
+        case 'p4_2':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#60a5fa', '#fef3c7')}
+            ${riverGround}
+            ${drawBlackFaceBird(170, 220, 0.95, false, { happy: true, wingUp: true })}
+            ${drawBlackFaceBird(330, 230, 0.9, false, { happy: true })}
+            ${drawBlackFaceBird(490, 220, 0.95, true, { happy: true, wingUp: true })}
+            <text x="275" y="110" font-size="38">🎵</text>
+            <text x="415" y="125" font-size="32">🎶</text>
+          </svg>`;
+        case 'p4_3':
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#38bdf8', '#e0f2fe')}
+            <rect x="0" y="305" width="640" height="95" fill="#0284c7"/>
+            <path d="M40 345 Q120 330 200 345 M380 350 Q470 335 560 350" stroke="#bae6fd" stroke-width="5" fill="none" stroke-linecap="round"/>
+            ${drawBlackFaceBird(240, 155, 1.05, false, { wingUp: true, happy: true })}
+            ${drawBlackFaceBird(440, 130, 0.8, false, { wingUp: true, happy: true })}
+          </svg>`;
+        case 'p4_4':
+        default:
+          return `<svg viewBox="0 0 640 400" class="w-full h-full block">
+            ${skyBg('#7dd3fc', '#fef9c3')}
+            <polygon points="0,360 170,175 340,360" fill="#4ade80"/>
+            <polygon points="220,360 400,150 640,360" fill="#22c55e"/>
+            ${drawBlackFaceBird(220, 145, 0.95, false, { wingUp: true, happy: true })}
+            ${drawBlackFaceBird(420, 115, 0.72, false, { wingUp: true, happy: true })}
+            <text x="510" y="135" font-size="40">🏠</text>
+          </svg>`;
+      }
+    }
+
+    // 產生圓角滿版插畫 HTML（100% 內建繪本插畫，免額外放圖檔）
     function createPanelImageHtml(panel) {
       return `
         <div class="relative w-full h-full bg-sky-100 rounded-2xl overflow-hidden flex items-center justify-center">
-          <img src="${panel.img}" alt="${panel.text}"
-               class="w-full h-full object-cover rounded-2xl"
-               onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-          <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-amber-50 text-amber-900">
-            <span class="text-4xl mb-2">🖼️</span>
-            <p class="font-black text-base sm:text-lg mb-1">請將圖片與網頁放在同一資料夾</p>
-            <p class="font-bold text-xs sm:text-sm bg-white px-3 py-1.5 rounded-xl border-2 border-amber-300 break-all">${panel.img}</p>
-          </div>
+          ${getSceneSvg(panel.scene)}
           ${panel.badge ? `<div class="absolute top-3 left-3 bg-white/95 text-purple-900 border-2 border-purple-400 px-3 py-1 rounded-full font-black text-xs sm:text-sm shadow-md">${panel.badge}</div>` : ''}
         </div>
       `;
     }
 
-    // 9 個生字與提示詞語
-    const charList = [
-      { char: '衣', words: '大衣、雨衣、衣服' },
-      { char: '面', words: '面具、麵包、面紙' },
-      { char: '皮', words: '黑皮、皮球、皮鞋' },
-      { char: '海', words: '海洋、海苔、海邊' },
-      { char: '魚', words: '小魚、金魚、魚缸' },
-      { char: '光', words: '陽光、日光燈、反光背心' },
-      { char: '飛', words: '飛機、飛盤、飛鏢、飛鼠、飛機餐' },
-      { char: '口', words: '河口、口罩、口袋' },
-      { char: '山', words: '高山、山羊、山頂' }
-    ];
-
-    const flyWords = ['飛機', '飛盤', '飛鏢', '飛鼠', '飛機餐'];
-    const otherWords = [
-      '大衣', '雨衣', '衣服', '衣架', '面具', '麵包', '面紙', '桌面',
-      '黑皮', '皮球', '皮鞋', '蘋果皮', '海洋', '海苔', '海邊', '海綿',
-      '海報', '小魚', '金魚', '魚缸', '魚肉', '陽光', '日光燈', '反光背心',
-      '飛翔', '飛鳥', '河口', '口罩', '口袋'
-    ];
-
-    // 切換主頁面
-    function switchView(viewName) {
-      document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById('view-' + viewName).classList.remove('hidden');
-      if (viewName === 'comic') renderComic();
-      if (viewName === 'chars') resizeTraceCanvas();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // 聲音開關
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('soundLabel').textContent = soundEnabled ? '聲音：開' : '聲音：關';
-      if (!soundEnabled && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    }
-
-    // 增加星星
-    function addStar() {
-      stars++;
-      document.getElementById('starCount').textContent = stars;
-      const badge = document.getElementById('starBadge');
-      badge.classList.remove('star-pop');
-      void badge.offsetWidth;
-      badge.classList.add('star-pop');
-    }
-
-    // 語音朗讀與提示氣泡
-    function speakText(text, awardStar = false) {
-      const toast = document.getElementById('toast');
-      const toastText = document.getElementById('toastText');
-      toastText.textContent = soundEnabled ? text : '（靜音）' + text;
-      toast.classList.remove('hidden', 'toast-animate');
-      void toast.offsetWidth;
-      toast.classList.add('toast-animate');
-
-      if (soundEnabled && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'zh-TW';
-        utter.rate = 0.85;
-        window.speechSynthesis.speak(utter);
-      }
-
-      if (awardStar) addStar();
-    }
-
-    // ==================== 課文漫畫 4 段落切換 ====================
+    // ==================== 課文漫畫 4 段落切換（全部統一單格呈現） ====================
     function selectComicParagraph(num) {
+      currentParagraph = num;
+      currentPanel = 0; // 切換段落時回到第 1 格
+
       [1, 2, 3, 4].forEach(i => {
         const btn = document.getElementById('paraBtn-' + i);
         if (i === num) {
@@ -1155,28 +984,28 @@
         }
       });
 
-      const para1 = document.getElementById('comic-para-1');
-      const para2 = document.getElementById('comic-para-2');
-      const para3 = document.getElementById('comic-para-3');
-      const para4 = document.getElementById('comic-para-4');
-      para1.classList.add('hidden');
-      para2.classList.add('hidden');
-      para3.classList.add('hidden');
-      para4.classList.add('hidden');
+      // 更新段落標題與課文內容
+      const paraTitle = document.getElementById('comicParaTitle');
+      if (paraTitle) paraTitle.textContent = `第${['一', '二', '三', '四'][num - 1]}段課文`;
+      const paraTextEl = document.getElementById('comicParaText');
+      if (paraTextEl) paraTextEl.textContent = paragraphTexts[num];
 
-      if (num === 1) {
-        para1.classList.remove('hidden');
-      } else if (num === 2) {
-        para2.classList.remove('hidden');
-      } else if (num === 3) {
-        para3.classList.remove('hidden');
-      } else {
-        para4.classList.remove('hidden');
-      }
+      // 確保單格模式元素重新渲染
+      renderComic();
+    }
+
+    function readCurrentParagraph() {
+      speakText(paragraphTexts[currentParagraph], false);
+    }
+
+    function finishCurrentParagraph() {
+      const zhNum = ['一', '二', '三', '四'][currentParagraph - 1];
+      speakText(`太棒了！你讀完第${zhNum}段課文漫畫，獲得一顆星星！`, true);
     }
 
     function renderComic() {
-      const panel = comicPanels[currentPanel];
+      const panels = allComicPanels[currentParagraph];
+      const panel = panels[currentPanel];
       document.getElementById('comicPanelBadge').textContent = `第 ${currentPanel + 1} 格／共 4 格 — ${panel.title.split('：')[1]}`;
       document.getElementById('comicImgBox').innerHTML = createPanelImageHtml(panel);
       document.getElementById('comicText').textContent = panel.text;
@@ -1184,12 +1013,12 @@
       document.getElementById('prevPanelBtn').disabled = currentPanel === 0;
       document.getElementById('prevPanelBtn').classList.toggle('opacity-50', currentPanel === 0);
 
-      document.getElementById('panelDots').innerHTML = comicPanels.map((_, i) => `
+      document.getElementById('panelDots').innerHTML = panels.map((_, i) => `
         <button onclick="goToPanel(${i})"
           class="w-4 h-4 rounded-full border-2 border-purple-600 cursor-pointer ${i === currentPanel ? 'bg-purple-600 scale-110' : 'bg-white'}"></button>
       `).join('');
 
-      document.getElementById('comic-grid-mode').innerHTML = comicPanels.map(p => `
+      document.getElementById('comic-grid-mode').innerHTML = panels.map(p => `
         <div class="zone-card p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <span class="font-black text-purple-800 text-lg">${p.title}</span>
@@ -1206,13 +1035,14 @@
     }
 
     function changePanel(delta) {
+      const panels = allComicPanels[currentParagraph];
       const next = currentPanel + delta;
-      if (next >= 0 && next < comicPanels.length) {
+      if (next >= 0 && next < panels.length) {
         currentPanel = next;
         renderComic();
         readCurrentPanel();
-      } else if (next === comicPanels.length) {
-        speakText('太棒了！你讀完四格漫畫了！', true);
+      } else if (next === panels.length) {
+        speakText('太棒了！你讀完這一段的四格漫畫了！', true);
       }
     }
 
@@ -1222,7 +1052,7 @@
     }
 
     function readCurrentPanel() {
-      speakText(comicPanels[currentPanel].text, false);
+      speakText(allComicPanels[currentParagraph][currentPanel].text, false);
     }
 
     function toggleComicMode() {
@@ -1379,7 +1209,7 @@
     window.addEventListener('resize', resizeTraceCanvas);
     window.onload = () => {
       initCharsAndWords();
-      renderComic();
+      selectComicParagraph(1);
       resizeTraceCanvas();
     };
   </script>
